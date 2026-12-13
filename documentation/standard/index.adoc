@@ -1,0 +1,51 @@
+// LeanDoc 2026-08-19
+
+////
+This work is licensed under the Creative Commons Attribution–NonCommercial–ShareAlike 4.0
+International License (CC BY-NC-SA 4.0).
+
+You are free to copy and redistribute the material in any medium or format, and to remix,
+transform, and build upon it, provided that you give appropriate credit, provide a link to the licence,
+indicate whether changes were made, use the material only for non-commercial purposes,
+and distribute adaptations under the same licence.
+
+Commercial use, including commercial publication, distribution, or sale of this work or adapted material,
+requires the prior written permission of the copyright holder.
+
+Licence text: https://creativecommons.org/licenses/by-nc-sa/4.0/
+////
+
+= The 1986 SIMULA Standard: Critical Edition
+Rochus Keller (Editor)
+v0.6, 2026-12-10
+:toc:
+:toclevels: 3
+:ast: *
+
+include::front/colophon.adoc[]
+
+include::front/introduction.adoc[leveloffset=+1]
+
+include::standard/chap-00.adoc[leveloffset=+1]
+include::standard/chap-01.adoc[leveloffset=+1]
+include::standard/chap-02.adoc[leveloffset=+1]
+include::standard/chap-03.adoc[leveloffset=+1]
+include::standard/chap-04.adoc[leveloffset=+1]
+include::standard/chap-05.adoc[leveloffset=+1]
+include::standard/chap-06.adoc[leveloffset=+1]
+include::standard/chap-07.adoc[leveloffset=+1]
+include::standard/chap-08.adoc[leveloffset=+1]
+include::standard/chap-09.adoc[leveloffset=+1]
+include::standard/chap-10.adoc[leveloffset=+1]
+include::standard/chap-11.adoc[leveloffset=+1]
+include::standard/chap-12.adoc[leveloffset=+1]
+include::standard/app-a.adoc[leveloffset=+1]
+include::standard/app-b.adoc[leveloffset=+1]
+include::standard/app-c.adoc[leveloffset=+1]
+include::standard/app-d.adoc[leveloffset=+1]
+
+include::front/changes.adoc[leveloffset=+1]
+include::front/compiler-changes.adoc[leveloffset=+1]
+include::front/ss87-differences.adoc[leveloffset=+1]
+
+

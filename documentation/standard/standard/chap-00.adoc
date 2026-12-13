@@ -1,0 +1,258 @@
+[[chap0]]
+= Chapter 0: General Introduction
+
+[[s0-1]]
+== 0.1 Introduction
+
+SIMULA is a general purpose programming language.
+It inherits the algorithmic properties of ALGOL 60 and introduces methods for structuring data. 
+The main characteristic of SIMULA is the possibility for convenient adaption towards specialized problem areas.
+Hence SIMULA can be used as a basis for special application languages.
+footnote:[F001. D86: “The main characteristic of SIMULA is that it is easily modelled towards … a basis for Special Application Languages.”]
+
+In this Standard the name SIMULA is considered synonymous with SIMULA 67. Although
+there exists a predecessor, SIMULA I, this latter language has achieved limited use. It is
+recommended that the language defined in this Standard be referred to as "Standard SIMULA".
+
+SIMULA includes most of the ALGOL 60 language. 
+Wherever ALGOL is referred to in this standard it relates to the STANDARD ALGOL 60 definition (ISO 1538).
+footnote:[F002. D86: “Wherever ALGOL is used in this Standard”.]
+
+[[s0-2]]
+== 0.2 Scope and field of application
+
+This standard establishes the definition of SIMULA and specifies
+conformity rules to related products, such as programs and processors. Its purpose is to
+facilitate interchange and promote portability of SIMULA programs between data processing systems.
+footnote:[F003. D86: “This Standard establishes the definition of the programming language SIMULA and”.]
+
+This Standard specifies:
+
+a. The syntax, semantics and representation of SIMULA,
+b. Characteristics of processors (see 4.2.1) and their accompanying
+   documents, and of SIMULA programs, required for conformity to this Standard,
+c. What is left to the discretion of the implementor, or to be
+   specified for each implementation.
+
+This Standard does not specify:
+
+a. Results or issues that are explicitly left undefined or said to be undefined,
+b. How non-valid programs are to be rejected and how this will be reported,
+c. The relationship of the hypothetical computer, used to explain
+   the actions which constitute the elaboration of a program, to
+   an actual data processing system.
+
+[[s0-3]]
+== 0.3 REFERENCES
+
+ISO 646-1973: Information processing - ISO 7-bit coded character set for information interchange.
+footnote:[F004. D86: “ISO 646-1973: The 7-bit coded character set for information processing interchange.”
+F005. D86 has in addition: “ISO 2022-1982: ISO 7-bit and 8-bit coded character sets”.]
+
+ISO 1538-1984: Programming languages - ALGOL 60
+
+"Common Base Language" by O.-J. Dahl, B. Myhrhaug and K. Nygaard. Norwegian Computing Center 1984. (ISBN 82-539-0225-5)
+
+[[s0-4]]
+== 0.4 DEFINITIONS
+
+For the purpose of this Standard the following definitions apply.
+
+|===
+|[.underline]#Note#: 
+|Several terms used in this Standard are explained at the appropriate place in chapters 1 to 12. 
+For convenience some of these have been included here as well, at times with a simplified definition.
+It is understood, however, that no difference of meaning is considered to exist, and all definitions of a term are equivalent.
+footnote:[F006. D86: “appropriate place in Part II (Description of the language). For convenience some of these have been included here too,”.]
+|===
+
+[[s0-4-1]]
+=== 0.4.1 SIMULA Program
+
+[[s0-4-1-1]]
+==== 0.4.1.1 Potential program:
+
+A text, that is a sequence of characters or typographical marks, meant
+to be a sequence of tokens constituting a SIMULA program.
+
+[[s0-4-1-2]]
+==== 0.4.1.2 Valid program:
+
+A potential program that is a program according to the rules in this
+Standard.
+
+[[s0-4-1-3]]
+==== 0.4.1.3 Non-valid program:
+
+A potential program that is not a program but can be turned into one
+by deleting or inserting a number of symbols.
+
+[[s0-4-1-4]]
+==== 0.4.1.4 Elaboration of a program:
+
+A sequence of actions specified by the semantics to be carried out.
+
+[[s0-4-1-5]]
+==== 0.4.1.5 SIMULA program:
+
+A valid program whose elaboration is defined by this Standard for
+an indicated class of input data.
+
+[[s0-4-2]]
+=== 0.4.2 SIMULA Processors
+
+[[s0-4-2-1]]
+==== 0.4.2.1 Processor:
+
+A translator, compiler or interpreter in combination with a data
+processing system, that accepts a potential program, transcribed
+in a form that can be processed by that data processing system,
+reports whether the potential program is valid or not, and if so
+requested is able to execute it, if it has not rejected it.
+footnote:[F007. D86: “A compiler, translator or interpreter, in combination”.]
+
+[[s0-4-3]]
+=== 0.4.3 SIMULA Implementations
+
+[[s0-4-3-1]]
+==== 0.4.3.1 Implementation:
+
+A well-documented processor is said to establish an implementation
+of the language SIMULA.
+
+[[s0-4-3-2]]
+==== 0.4.3.2 Implemented language:
+
+The version of the language defined by the implementation.
+
+[[s0-4-3-3]]
+==== 0.4.3.3 Extension:
+
+A rule in the implemented language that
+
+a. is not given in this Standard
+b. does not cause any ambiguity when added to this Standard
+(but may serve to remove a restriction)
+c. is within the scope of this Standard.
+
+[[s0-4-3-4]]
+==== 0.4.3.4 Implementation-defined:
+
+What is to be specified for each implementation.
+
+[[s0-4-3-5]]
+==== 0.4.3.5 Implementation-dependent:
+
+What is left to the discretion of the implementor.
+
+[[s0-5]]
+== 0.5 CONFORMITY
+
+[[s0-5-1]]
+=== 0.5.1 Requirements
+
+[[s0-5-1-1]]
+==== 0.5.1.1 Conforming programs
+
+Conformity to this Standard requires for a program that
+
+a. it shall be a SIMULA program
+b. a set of input data shall be given for which it has a defined
+meaning.
+
+[[s0-5-1-2]]
+==== 0.5.1.2 Conforming processors
+
+Conformity to this Standard requires for a processor that
+
+a. it shall accept valid programs as being valid,
+b. it shall reject non-valid programs as being non-valid,
+c. it shall not elaborate a SIMULA program differently from what is
+defined in this Standard,
+d. it shall be accompanied by documents complying with the
+requirements below.
+
+[[s0-5-1-3]]
+==== 0.5.1.3 Documentation
+
+It is required for the documents accompanying a conforming processor that these shall
+describe clearly
+
+a. its purpose and the environment (hardware and software) in which it will work,
+   footnote:[F008. D86: “its purpose, the name of the implemented language, if not SIMULA, and the environment”.]
+b. its intended properties, including
+  * the actions taken when results or issues occur, left undefined in this Standard,
+  * conventions for issues said to be implementation-defined,
+  * what is provided for issues declared to be implementation dependent,
+c. all differences between the implemented language and this standard,
+   footnote:[F009. D86: “all differences between the implemented language and the language defined in Part II of this Standard,”.]
+d. its logical structure,
+e. the way to put it into use.
+
+[[s0-5-1-4]]
+==== 0.5.1.4 Conforming implementations
+
+A conforming implementation shall comply with the above requirements for a processor
+and its accompanying documents.
+
+[[s0-5-2]]
+=== 0.5.2 Quantitative restrictions
+
+The requirements specified in 4.1 shall allow for quantitative restrictions to rules
+stated or implied as having no such restriction in this Standard, but only if they are
+fully described in the documents with the implementation. These restrictions are to be
+considered implementation-defined in as far as they are not dependent of any momentary
+resource restraint during execution of a program.
+
+[[s0-5-3]]
+=== 0.5.3 Extensions
+
+An implementation that allows for extensions in the implemented language is considered
+to conform to this Standard, notwithstanding 4.1 if
+
+a. it would be conforming when the extensions were omitted,
+b. those extensions are clearly described with the implementation,
+c. while accepting programs that are non-valid according to the rules
+given in Part II of this Standard, it provides means for indicating
+which part, or parts, of a program would have led to its rejection,
+had no extensions been allowed (cf. Part II, ch. 16),
+d. the implemented language is a super-language of SIMULA.
+
+Extensions are allowed only if the following conditions are fulfilled:
+
+a. The implementor provides a translator program, which takes
+any program accepted by that implementation and translates
+it into a valid program. The resulting program may contain
+a minimum of calls to non-SIMULA procedures in cases where
+this is absolutely necessary due to a lack of facilities
+in the language.
+b. Each implementation has a switch which must be set to make the compiler or interpreter accept programs with extensions.
+footnote:[F010. D86: “make the compiler accept programs with extensions.”]
+
+An implementation which allows extensions, shall give
+warning messages for the use of such extensions.
+
+Valid programs using extensions shall be described as "conforming
+to the SIMULA Standard but for the following indicated parts".
+
+[[s0-5-4]]
+=== 0.5.4 Subsets
+
+This Standard does not include subsets.
+
+[[s0-6]]
+== 0.6 TESTS
+
+Whether an implementation is a conforming implementation may possibly be
+detected by a suite of test programs. If there is any uncertainty or doubt
+regarding acceptance of these programs then the conclusion drawn from the
+actual behavior of the processor will prevail over those derived from its accompanying documents.
+
+[[s0-7]]
+== 0.7 STATUS OF ANNEXES
+footnote:[F011. D86: “0.7 APPENDICES”.]
+
+In all parts of this standard, the annexes do not form an integral part of the standard but are included to provide extra information and explanation.
+footnote:[F011. D86: “Appendices contained within this document are not part of this Standard.”]
+
+

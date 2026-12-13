@@ -54,6 +54,7 @@ namespace Sim {
         void ProcDecl(Declaration* d);
         void ForeignProc(Declaration* d);
         void VarDecl(Declaration* d);
+        void checkConstantExpr(Declaration* d, Expression* e);
         void ArrayDecl(Declaration* d);
         void SwitchDecl(Declaration* d);
         void ParamDecl(Declaration* d);
@@ -79,8 +80,6 @@ namespace Sim {
         void AssignStat(Statement* s);
         void CallStat(Statement* s);
         void ActivateStat(Statement* s);
-        void DetachStat(Statement* s);
-        void ResumeStat(Statement* s);
 
         bool Expr(Expression* e);
         bool ConstExpr(Expression* e);

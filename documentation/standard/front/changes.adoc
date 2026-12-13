@@ -1,0 +1,1228 @@
+[[min86-changes]]
+= Table of changes
+
+All changes in the order of the text, with section, the text of D86 and the text of this edition.
+Unless the last column says otherwise, the change is the entry of the correction list named in the first column, accepted by the SSG.
+"Change 5.7" to "change 5.13" are the proposals accepted in item B.2 of the minutes.
+
+[%header,cols="2,3,10,10,4"]
+|===
+|Id |Section |D86 |Edition |Note
+
+|F001 |0.1
+|The main characteristic of SIMULA is that it is easily modelled towards specialized problem areas, and hence can be used as a basis for Special Application Languages.
+|The main characteristic of SIMULA is the possibility for convenient adaption towards specialized problem areas. Hence SIMULA can be used as a basis for special application languages.
+|
+
+|F002 |0.1
+|Wherever ALGOL is used in this Standard
+|Wherever ALGOL is referred to in this standard
+|
+
+|F003 |0.2
+|This Standard establishes the definition of the programming language SIMULA and
+|This standard establishes the definition of SIMULA and
+|
+
+|F004 |0.3
+|ISO 646-1973: The 7-bit coded character set for information processing interchange.
+|ISO 646-1973: Information processing - ISO 7-bit coded character set for information interchange.
+|
+
+|F005 |0.3
+|ISO 2022-1982: ISO 7-bit and 8-bit coded character sets
+|
+|
+
+|F006 |0.4
+|appropriate place in Part II (Description of the language). For convenience some of these have been included here too,
+|appropriate place in chapters 1 to 12. For convenience some of these have been included here as well,
+|
+
+|F007 |0.4.2.1
+|A compiler, translator or interpreter, in combination
+|A translator, compiler or interpreter in combination
+|
+
+|F008 |0.5.1.3
+|its purpose, the name of the implemented language, if not SIMULA, and the environment
+|its purpose and the environment
+|
+
+|F009 |0.5.1.3
+|all differences between the implemented language and the language defined in Part II of this Standard,
+|all differences between the implemented language and this standard,
+|
+
+|F010 |0.5.3
+|make the compiler accept programs with extensions.
+|make the compiler or interpreter accept programs with extensions.
+|
+
+|F011a |0.7
+|0.7 APPENDICES
+|0.7 STATUS OF ANNEXES
+|
+
+|F011b |0.7
+|Appendices contained within this document are not part of this Standard.
+|In all parts of this standard, the annexes do not form an integral part of the standard but are included to provide extra information and explanation.
+|
+
+|F012 |1.1
+|—
+|(not applied)
+|
+
+|F014 |—
+|—
+|(already in the draft)
+|
+
+|F015 |—
+|—
+|(already in the draft)
+|
+
+|F016 |1.2
+|representation of characters. ISO 2022). Thus
+|representation of characters. Thus
+|also a transmission defect
+
+|F017 |1.3
+|Text concatenation operator, or exp. mark
+|Text concatenation operator, or exponent mark in real numbers
+|
+
+|F018 |1.3
+|Parameter, array bounds grouping, or expr.
+|Parameter or expression grouping, or array bounds delimiter
+|
+
+|F019 |1.3
+|see <<chg-f019>>
+|see <<chg-f019>>
+|
+
+|F020 |1.7; 1.6
+|ISO-code
+|isocode
+|with F023
+
+|F021 |—
+|—
+|(already in the draft)
+|
+
+|F022 |—
+|—
+|(already in the draft)
+|
+
+|F024 |1.9
+|thus named in table 1.3.
+|thus named in table 1.1.
+|
+
+|F025 |1.10
+|—
+|(not applied)
+|
+
+|F026 |1.10
+|—
+|(not applied)
+|
+
+|F027 |—
+|—
+|(already in the draft)
+|
+
+|F028 |—
+|—
+|(already in the draft)
+|
+
+|F029 |—
+|—
+|(already in the draft)
+|
+
+|F030 |—
+|—
+|(already in the draft)
+|
+
+|F031 |—
+|—
+|(already in the draft)
+|
+
+|F032 |—
+|—
+|(already in the draft)
+|
+
+|F033 |—
+|—
+|(already in the draft)
+|
+
+|F034 |3.1
+|A reference is a piece of information which identifies a value, called the "referenced" value. The distinction between a reference and the referenced value is determined by context.
+|
+|
+
+|F035a |3.1.3
+|actual value of its subscripts.
+|actual value of its subscripts. A subscript expression value outside its associated bounds causes a run time error.
+|
+
+|F035b |3.1.3
+|The value of the subscripted variable is defined only if the actual integer value of each subscript expression is within the associated subscript bounds of the array. A subscript expression value outside its associated bounds causes a run time error.
+|
+|
+
+|F036 |3.1.5
+|The object referenced by X has no **class** attribute declared at any prefix level equal or outer to that of C.
+|If the type of A is **ref**(D), then the qualifying class D must not be declared at any prefix level equal or outer to that of C.
+|change 5.10
+
+|F037 |3.2
+|see <<chg-f037>>
+|see <<chg-f037>>
+|
+
+|F038 |3.3.6
+|(different occurrences)
+|(different occurrences, see 3.7)
+|
+
+|F039 |3.5.1
+|integer type operands (no implicit conversion).
+|integer type operands.
+|
+
+|F040 |3.5.2
+|According to the syntax given in 3.3.1 the following rules
+|In accordance with the syntax given in 3.3.1 the following rules
+|
+
+|F041 |3.7.1
+|whose contents is formed
+|whose contents are formed
+|
+
+|F042 |—
+|—
+|(already in the draft)
+|
+
+|F043 |—
+|—
+|(already in the draft)
+|
+
+|F044 |4.1
+|Assignment statements serve for assigning the value
+|Assignment statements serve to assign the value
+|
+
+|F045 |4.1
+|is given as the first symbol of the corresponding procedure declaration.
+|is given by the declarator which appears as the first symbol of the corresponding procedure declaration.
+|change 5.12
+
+|F046 |—
+|—
+|(already in the draft)
+|change 5.12
+
+|F047 |—
+|—
+|(already in the draft)
+|
+
+|F048 |—
+|—
+|(already in the draft)
+|
+
+|F049 |—
+|—
+|(already in the draft)
+|
+
+|F050 |—
+|—
+|(already in the draft)
+|
+
+|F051 |—
+|—
+|(already in the draft)
+|
+
+|F052 |—
+|—
+|(already in the draft)
+|
+
+|F053 |—
+|—
+|(already in the draft)
+|
+
+|F054 |—
+|—
+|(already in the draft)
+|
+
+|F055 |—
+|—
+|(already in the draft)
+|
+
+|F056 |—
+|—
+|(already in the draft)
+|
+
+|F057 |—
+|—
+|(already in the draft)
+|
+
+|F058 |—
+|—
+|(already in the draft)
+|
+
+|F059 |—
+|—
+|(already in the draft)
+|
+
+|F060 |—
+|—
+|(already in the draft)
+|
+
+|F061 |—
+|—
+|(already in the draft)
+|
+
+|F062 |—
+|—
+|(already in the draft)
+|
+
+|F063 |—
+|—
+|(already in the draft)
+|
+
+|F064 |5.2
+|in the same block head as the array in question.
+|in the same block head as the array in question, unless the identifier is declared by a constant element.
+|change 5.8
+
+|F065 |5.4
+|no corresponding paragraph
+|A procedure without type is called a proper procedure.
+|
+
+|F066 |5.4
+|assigned the values of or replaced by actual parameters.
+|assigned values or references from the actual parameters following the rules of 4.6.
+|
+
+|F067 |5.4
+|see <<chg-f067>>
+|see <<chg-f067>>
+|
+
+|F068 |5.5
+|A split body acts as a block in which the symbol **inner** represents a dummy statement.
+|In a split body the symbol **inner** represents a dummy statement (but see 5.5.2, (5)).
+|
+
+|F069 |5.5.2
+|we need the following definition.
+|the following definition is needed.
+|
+
+|F070 |5.5.2
+|in that block", except if it is the attribute
+|in that block", unless it is the attribute
+|
+
+|F071 |5.5.2
+|contains more than one occurrence of some identifier
+|contains more than one definition of some identifier
+|
+
+|F072 |5.5.2
+|a redefined "plus" operation
+|a redefined plus operation
+|
+
+|F073 |5.5.3
+|of its parameters (if any) (see 6.3).
+|of its parameters (if any). If the virtual procedure is so specified, the procedure identifier of the virtual-spec has no significance, while the procedure specification determines the identifier to be used elsewhere in the program, following the rules of 6.3.
+|
+
+|F074 |5.5.3
+|(see 2.4) that of the virtual specification
+|(see 2.4.2) that of the virtual specification
+|
+
+|F075 |5.5.3
+|abscence
+|absence
+|
+
+|F076 |5.5.4
+|specifications constitute a error.
+|specifications constitute a compile-time error.
+|
+
+|F077 |5.6
+|(see 5.5.1(2))
+|(see 5.5.1, (2))
+|
+
+|F078 |—
+|—
+|(already in the draft)
+|
+
+|F079 |—
+|—
+|(already in the draft)
+|
+
+|F080 |5.6.2
+|A formal procedure parameter may, however, be redefined in the head of the procedure body belonging
+|A formal procedure parameter identifier may, however, be redefined in the head of the body belonging
+|
+
+|F081 |5.8
+|The evaluation of the expression takes place in the same manner as the evaluation of the bounds of an array. Thus any variables referenced in this expression contribute their values at the time of their evaluation, and any subsequent change does not affect the constant.
+|
+|change 5.8
+
+|F082 |5.8
+|of an identifier declared in the same block head must refer to a constant declaration,
+|of an identifier must refer to another constant declaration,
+|change 5.8
+
+|F083 |5.8
+|The constant element of a block head are evaluated
+|The constant elements of a block head are evaluated
+|change 5.8
+
+|F084 |6
+|( program \| procedure-declaration \| class-declaration )
+|( program \| procedure-declaration \| class-declaration ) [ ; ]
+|change 5.7
+
+|F085 |6.3
+|(e.g assembly, Cobol, Fortran, PL1 etc.). The kind must be empty if this language is Simula.
+|(e.g. assembly, Fortran). The kind must be empty if this language is SIMULA.
+|
+
+|F086 |6.3
+|is supplied in a separate (non-Simula) module. The procedure heading of the procedure declaration
+|is supplied in a separate, non-SIMULA module. The procedure heading (see 5.4) of the procedure declaration
+|
+
+|F087 |7.1
+|which is currently being executed; the PSC is "positioned"
+|which is currently being executed. For brevity, it is said that the PSC is "positioned"
+|
+
+|F088 |7.2.1
+|Thus, only object components are considered, and no distinction is made between components
+|Consequently, only object components are considered, making no distinction between components
+|
+
+|F089 |7.2.1
+|Formally, the component thereby loses its status as such.
+|The component thereby loses its status as a component.
+|
+
+|F090 |7.3.3; 7.3.2
+|with one object reference parameter qualified
+|with one object reference type parameter qualified
+|with F091
+
+|F092 |7.4
+|is executed at {ast} in line 11
+|is executed at line 11
+|
+
+|F093 |8
+|simple-text-expression . procedure-identifier
+|text-primary . procedure-identifier
+|
+
+|F094 |8.5
+|BLANK and TAB are the characters space and horisontal tabulation respectively.
+|BLANK and TAB are the two characters space and horisontal tabulation, respectively.
+|
+
+|F095 |8.7
+|does not correspond to a variable, (see 3.7).
+|does not correspond to a variable, (see 3.7.2).
+|
+
+|F096 |9
+|no corresponding paragraph
+|**Note**: The procedure "terminate_program" is defined in BASICIO, see chapter 10.
+|
+
+|F097 |9.1
+|see <<chg-f097>>
+|see <<chg-f097>>
+|
+
+|F098 |9.2
+|see <<chg-f098>>
+|see <<chg-f098>>
+|with F099
+
+|F100 |9.2
+|see <<chg-f100>>
+|see <<chg-f100>>
+|
+
+|F101a |9.2
+|(cf. 8.7 and 8.8)
+|(cf. 8.6 and 8.7)
+|
+
+|F101b |9.2
+|only legal parameter values are dot and comma.
+|only legal parameter values are period and comma.
+|
+
+|F102 |9.5
+|greater (MAX) or lesser (MIN)
+|greater ("max") or lesser ("min")
+|
+
+|F103 |9.9.2
+|long real procedure negexp
+|real procedure negexp
+|
+
+|F104 |9.9.2
+|-ln(u(0)) - ln(u(1)) - ... - ln(u(n)) > 1
+|(-ln(u(0)) - ln(u(1)) - ... - ln(u(n)))/a > 1
+|
+
+|F105 |9.9.2
+|see <<chg-f105>>
+|see <<chg-f105>>
+|
+
+|F106 |9.10
+|containing the current date and time
+|containing current date and time
+|
+
+|F107 |9.11
+|Procedure statement "histo(A,B,c,d)" updates a histogram defined by the one-dimensional arrays A and B
+|The procedure statement "histo(a,b,c,d)" updates a histogram defined by the one-dimensional arrays a and b
+|
+
+|F108 |9.11
+|c \<= B(lbb+i) and lba and lbb are the lower bounds of A and B respectively.
+|c \<= b(lbb+i) and lba and lbb are the lower bounds of a and b respectively.
+|
+
+|F109 |10.1.2
+|see <<chg-f109>>
+|see <<chg-f109>>
+|with F110; change 5.9
+
+|F112 |10.4.1
+|see <<chg-f112>>
+|see <<chg-f112>>
+|change 5.9
+
+|F115 |10.5.1
+|if OPEN then begin ... ! see 10.1.2;
+|if ... then begin ... ; ! see 10.1.2;
+|change 5.9
+
+|F122 |10.6.1
+|if OPEN then begin ... ! see 10.1.2;
+|if ... then begin ... ; ! see 10.1.2;
+|change 5.9
+
+|F134 |10.7.1
+|if OPEN then begin ... ! see 10.1.2;
+|if ... then begin ... ; ! see 10.1.2;
+|change 5.9
+
+|F141 |10.9.1
+|if OPEN then begin ... ! see 10.1.2;
+|if ... then begin ... ; ! see 10.1.2;
+|change 5.9
+
+|D5.9a |10.10.1
+|if OPEN then begin ... ! see 10.1.2;
+|if ... then begin ... ! see 10.1.2;
+|change 5.9
+
+|F144 |10.11.1
+|if OPEN then begin ... ! see 10.1.2;
+|if ... then begin ... ; ! see 10.1.2;
+|change 5.9
+
+|F111 |10.3
+|Each external image is an an ordered sequence of
+|Each external image is an ordered sequence of
+|
+
+|F113 |10.4.3
+|EM (ISOrank 25).
+|EM (ISO 646 code 1/9).
+|
+
+|F114 |10.4.4
+|characters (ISOrank 32 and 9 respectively).
+|characters (ISO code 2/0 and 0/9 respectively).
+|
+
+|F116 |10.5.2
+|for the external file. (Depending on file type and host system, the external file does not necessarily record trailing blanks from the "image".) After
+|for the external file. Depending on file type and host system, the external file does not necessarily record trailing blanks from the "image". After
+|with F117
+
+|F118 |10.5.4
+|On some external files this operation is not possible. It then has an effect identical to "outrecord".
+|On some external files this operation is not possible, in which case the transfer is identical to that of "outrecord".
+|
+
+|F119 |10.6; 10.5.8; 10.5
+|long real r; integer n,w;
+|<real-type> r; integer n,w;
+|with F120, F121
+
+|F123 |10.6.3
+|see <<chg-f123>>
+|see <<chg-f123>>
+|with F124–F127; change 5.11
+
+|F127 |10.6.3
+|Finally the value of LOC is incremented by one through a "locate" call.
+|Finally the value of LOC is incremented by one.
+|change 5.11
+
+|F128 |10.6.4
+|see <<chg-f128>>
+|see <<chg-f128>>
+|with F129; change 5.11
+
+|F130 |10.6.4
+|The value of LOC is then incremented by one through a "locate" call.
+|The value of LOC is then incremented by one.
+|change 5.11
+
+|F131 |10.6.5
+|see <<chg-f131>>
+|see <<chg-f131>>
+|with F132; change 5.11
+
+|F133 |10.7
+|procedure linesperpage(n); integer n; ................... 10.7.2;
+|integer procedure linesperpage(n); integer n; ........... 10.7.2;
+|
+
+|F135 |10.7.1
+|conform to the rules of 10.2. In addition,
+|conform to the rules of 10.1.2. In addition,
+|
+
+|F136 |10.7.1
+|and set LINE to zero.
+|and sets LINE to zero.
+|
+
+|F137 |10.7.2
+|retreived by a call on "linesperpage"; in addition the variable is givan a new value as follows.
+|retrieved by a call on "linesperpage"; in addition the variable is given a new value.
+|change 5.13
+
+|F138 |10.7.5
+|rules of 10.2.3. In addition, they update
+|rules of 10.5.2 and 10.5.3. In addition, they update
+|
+
+|F139 |10.8
+|is accessible through procedure "bytesize".
+|is accessible through the procedure "bytesize".
+|
+
+|F140 |10.8
+|**Note**: "Bytesize" returns zero
+|**Note**: The procedure "bytesize" returns zero
+|
+
+|F142 |10.9.2
+|ENDFILE is **true**, a run-time error occurs.
+|ENDFILE is **true**, a run-time error occurs. The result is always in the range 0 \<= inbyte < 2{ast}{ast}BYTESIZE.
+|
+
+|F143 |10.11
+|integer procedure lock(t,i,j); real t; integer i,j; ... 10.11.4;
+|integer procedure lock(t,i,j); real t; integer i,j; ... 10.2.2;
+|
+
+|F145 |10.11.2
+|see <<chg-f145>>
+|see <<chg-f145>>
+|
+
+|F146 |10.11.3
+|from an unwritten LOC is zero (cf. 10.3.2).
+|from an unwritten LOC is zero (cf. 10.9.2).
+|
+
+|F147 |10.11.3
+|(cf. 10.3.3).
+|(cf. 10.10.2).
+|
+
+|D5.13o |10.10
+|a blank line in the listing
+|(deleted)
+|change 5.13
+
+|F148 |11.2
+|is inner to "linkage". The procedure call has the same effect as "out"
+|is inner to "linkage". The procedure calls have the same effect as "out"
+|
+
+|F149 |11.3
+|"cardinal" counts the number of members
+|"cardinal" gives the number of members
+|
+
+|F150 |12
+|see <<chg-f150>>
+|see <<chg-f150>>
+|with F151–F155
+
+|F156 |12
+|explicit sequencing by these procedures should be done with care.
+|explicit sequencing by these procedures should be done with care. The sequencing set (SQS) is described here, for purposes of illustration, as a simset list. In actual implementations, however, a more efficient representation is recommended.
+|
+
+|F157 |12.2
+|sequencing procedure ACTIVAT local to "simulation", see 12.3.
+|sequencing procedure ACTIVAT local to "simulation".
+|
+
+|D5.13s |8.4
+|if i < 0 or n < 0 or i + n > LENGTH + 1
+|if i \<= 0 or n < 0 or i + n > LENGTH + 1
+|change 5.13
+
+|F158 |1
+|radix R radix-digit { radix-digit \| _ }
+|radix R radix-digit { radix-digit \| _ radix-digit }
+|
+
+|F159 |1
+|ISO-code
+|isocode
+|
+
+|F160 |—
+|—
+|(already in the draft)
+|
+
+|F161 |—
+|—
+|(not applied)
+|
+
+|F162 |5
+|\| identifier = string
+|\| identifier = text-expression
+|
+
+|F163 |6
+|( program \| procedure-declaration \| class-declaration )
+|( program \| procedure-declaration \| class-declaration ) [ ; ]
+|change 5.7
+
+|F164 |APPENDIX B: Implementation Aspects
+|According to Part I (section 5.1.3) of the Standard,
+|According to section 0.5.1.3 of the Standard,
+|
+
+|F165 |APPENDIX B: Implementation Aspects
+|document all implementation-dependent and -defined issues. This appendix summarises all
+|document all implementation-dependent and implementation-defined issues. This annex summarizes all
+|with F166
+
+|F167 |APPENDIX B: Implementation Aspects
+|depend upon the particular implementation of the language. It may thus be used
+|depend upon the particular implementation. It may thus be used
+|
+
+|F168 |APPENDIX B: Implementation Aspects
+|It can also be a useful guide when preparing programs … (or vice versa).
+|This annex should also be useful when preparing programs intended to be independent of any particular SIMULA implementation.
+|
+
+|F169 |B.2
+|hardware. Such restrictions are not mentioned here.
+|hardware. Such restrictions are not mentioned here (but cf. 0.5.2).
+|
+
+|F170 |B.2
+|(i.e. the key word **long** is ignored,
+|(i.e. the keyword **long** is ignored,
+|
+
+|F171 |B.3
+|(apart from the "% "-convention) is implementation dependent.
+|(apart from the "%-space"-convention) is implementation-dependent.
+|
+
+|F172 |B.3
+|no corresponding paragraph
+|It is implementation-dependent whether trailing blanks of image are actually transferred to the external file on outfile.outimage.
+|
+
+|F173 |B.4
+|The ranges in which conversions from an integer type
+|The ranges in which conversions of an integer type
+|
+
+|F174 |B.4
+|The values of the environmental enquiries are implementation-defined.
+|(deleted)
+|
+
+|F173f |B.4
+|An implementation may define the actions to be taken when format effectors are included in the program (see 1.9).
+|(deleted)
+|inferred from the item numbers
+
+|F173t |B.4
+|no corresponding paragraph
+|The maximum length of a text frame is implementation-defined.
+|F174; inferred from the item numbers; text from SS87
+
+|F175 |B.4
+|Directfile.locate may invoke implementation defined checks
+|Locate of directfile may invoke implementation-defined checks
+|
+
+|F176 |B.4
+|Printfile.LINES_PER_PAGE: the value
+|LINES_PER_PAGE of printfile: the value
+|
+
+|F177 |B.4
+|The "basic drawing" algorithm is implementation defined.
+|The "basic random drawing" algorithm is implementation-defined.
+|
+
+|F172n |B.3; B.4
+|Unnumbered paragraphs
+|(paragraphs numbered as ordered lists)
+|with F173–F177
+
+|A6 |APPENDIX D: Statutes of the SIMULA Standards Group (SSG)
+|Previous Statutes text
+|(revised Statutes text; see Appendix D)
+|minutes item A.6
+
+|D5.13p |—
+|—
+|(already in the draft)
+|change 5.13
+
+|F013a |DEFINITIONAL CONVENTIONS
+|only as far as their effect is concerned.
+|only as far as their effects are concerned.
+|
+
+|F013b |DEFINITIONAL CONVENTIONS
+|Furthermore, when arithmetic of real type is concerned,
+|Furthermore, where arithmetic of real type quantities is concerned,
+|
+
+|F013c |DEFINITIONAL CONVENTIONS
+|no corresponding paragraph
+|Examples are sometimes given to illustrate the constructs. Following the principles laid down in 1.1 the language keywords (see 1.3) are printed in a special manner in such examples.
+|editorial; text from SS87
+
+|E01 |3.5
+|after the operator **or** **else** when the evaluation of a preceding Boolean tertiary results in **false**,
+|after the operator **or** **else** when the evaluation of a preceding Boolean tertiary results in **true**,
+|editorial
+
+|E02 |4.6.1
+|be surordinate to the formal type
+|be subordinate to the formal type
+|editorial
+
+|E03 |5.5.7
+|Fictituous
+|Fictitious
+|editorial
+
+|E05 |B.2
+|the value range of the ISO-code construct
+|the value range of the isocode construct
+|editorial, after F016, F020, F159
+
+|E06 |APPENDIX C: Index of Syntactic Meta-symbols
+|ISO-code 1.6 1.6, 1.7
+|isocode 1.6 1.6, 1.7
+|editorial, after F016, F020, F159
+
+|===
+
+[[changes-listings]]
+== Changed listings
+
+[[chg-f019]]
+=== F019 (1.3)
+
+D86:
+
+....
+Parameter, array bounds pair or expression
+                                     separator
+....
+
+Edition:
+
+....
+Parameter or expression separator
+....
+
+[[chg-f037]]
+=== F037 (3.2)
+
+D86:
+
+....
+if  if  if a then b else c
+    then d else f
+  then g else h<k
+....
+
+Edition:
+
+....
+
+....
+
+[[chg-f067]]
+=== F067 (5.4)
+
+D86:
+
+....
+of size n by m
+                is transferred to y
+....
+
+Edition:
+
+....
+of size n by m, is transferred to y
+....
+
+[[chg-f097]]
+=== F097 (9.1)
+
+D86:
+
+....
+the implementation. Thus, for all positive values of "eps",
+
+                   E-eps <= subepsilon(E) < E < addepsilon(E) <= E+eps
+....
+
+Edition:
+
+....
+the implementation. Such a value does not exist, however, for the
+               extreme parameter values "maxreal" and "maxlongreal" to
+               "addepsilon", and "minreal" and "minlongreal" to "subepsilon";
+               in these cases the procedures return the value of the parameter.
+....
+
+[[chg-f098]]
+=== F098 (9.2)
+
+D86:
+
+....
+according to the ISO 2022 standard character code.
+....
+
+Edition:
+
+....
+according to an 8-bit character set compatible with the
+               ISO 646 7-bit character set.
+....
+
+[[chg-f100]]
+=== F100 (9.2)
+
+D86:
+
+....
+dot ("."), comma (","),
+                 control characters (i.e. ISO code<32), DEL (ISO code 127),
+                 and all characters with ISO code greater than 127.
+....
+
+Edition:
+
+....
+period ("."), comma (","),
+                 control characters, DEL, and all characters not included in the
+                 ISO 646 character set (i.e. with an "isorank" greater than 127).
+....
+
+[[chg-f105]]
+=== F105 (9.9.2)
+
+D86:
+
+....
+A and B are one-dimensional arrays of the
+               same length
+....
+
+Edition:
+
+....
+A and B are one-dimensional real type arrays of the same length
+....
+
+[[chg-f109]]
+=== F109 (10.1.2)
+
+D86:
+
+....
+CLOSE    Boolean procedure close;
+         if OPEN then begin
+            ... ; ! implementation-defined and access
+                    mode specified actions on external file;
+            ... ; ! subclass dependent actions;
+            OPEN  := false;
+            close := true;
+         end close;
+....
+
+Edition:
+
+....
+CLOSE    Boolean procedure close;
+          if OPEN
+          and then ... ! external file is open and can be closed;
+          then begin
+             ... ; ! implementation-defined and access mode
+                     specified actions on external file,
+                     followed by subclass-dependent actions;
+             OPEN  := false;
+             close := true;
+          end close;
+....
+
+[[chg-f112]]
+=== F112 (10.4.1)
+
+D86:
+
+....
+if OPEN then
+           begin ... ; ! perform closing actions, see 10.1.2;
+....
+
+Edition:
+
+....
+if ... then begin ... ; ! see 10.1.2;
+....
+
+[[chg-f123]]
+=== F123 (10.6.3)
+
+D86:
+
+....
+INIMAGE   procedure inimage;
+          if not OPEN then error("..." !file closed; )
+          else begin
+             setpos(1);
+             ENDFILE:= LOC > lastloc;
+             if ENDFILE then image:= "!25!" else
+             if ... ! external written image at LOC exists ; then
+               ... ! transfer to "image";...
+             else begin
+               while more do image.putchar('!0!')
+                  ! Note: now pos = length+1;
+            end not written;
+            locate(LOC+1)   ! Location for *next* image;
+          end inimage;
+....
+
+Edition:
+
+....
+INIMAGE   procedure inimage;
+           if not OPEN then error("..." !file closed; )
+           else begin
+              locate(LOC);
+              setpos(1);
+              ENDFILE:= LOC > lastloc;
+              if ENDFILE then image:= "!25!" else
+              begin
+                 if ... ! external written image at LOC exists ; then
+                   ... ! transfer to "image";...
+                 else begin
+                   while more do image.putchar('!0!')
+                      ! Note: now pos = length+1;
+                 end not written;
+                 LOC:= LOC+1   ! Location for *next* image;
+              end not ENDFILE
+           end inimage;
+....
+
+[[chg-f128]]
+=== F128 (10.6.4)
+
+D86:
+
+....
+OUTIMAGE  procedure outimage;
+          if      not OPEN     then error("..." !file closed; )
+          else if LOC > MAXLOC then error("..." ! file overflow; );
+          else begin
+             ... ; ! output "image" to external image at LOC;
+             locate(LOC+1);
+             image := notext;
+             setpos(1)
+          end outimage;
+....
+
+Edition:
+
+....
+OUTIMAGE  procedure outimage;
+           if      not OPEN     then error("..." !file closed; )
+           else if LOC > MAXLOC then error("..." ! file overflow; );
+           else begin
+              locate(LOC);
+              ... ; ! output "image" to external image at LOC;
+              LOC:= LOC+1;
+              image := notext;
+              setpos(1)
+           end outimage;
+....
+
+[[chg-f131]]
+=== F131 (10.6.5)
+
+D86:
+
+....
+DELETEIMAGE
+          Boolean procedure deleteimage;
+          if OPEN and then ... ! image LOC was written;
+          then begin
+             ... ; ! attempt to delete image;
+             if ... ! delete operation successful;
+             then begin
+                deleteimage := true;
+                locate(LOC+1);
+             end successful
+          end deleteimage;
+....
+
+Edition:
+
+....
+DELETEIMAGE
+           Boolean procedure deleteimage;
+           if OPEN and then ... ! image LOC was written;
+           then begin
+              locate(LOC);
+              ... ; ! attempt to delete image;
+              if ... ! delete operation successful;
+              then begin
+                 deleteimage := true;
+                 LOC:= LOC+1
+              end successful
+           end deleteimage;
+....
+
+[[chg-f145]]
+=== F145 (10.11.2)
+
+D86:
+
+....
+LOCATE    procedure locate(p);   integer p;
+             if p < 1 or p > MAXLOC
+             then error("..." ! Parameter out of range; )
+             else LOC := p;
+....
+
+Edition:
+
+....
+LOCATE    procedure locate(i);   integer i;
+              if i < 1 or i > MAXLOC
+              then error("..." ! Parameter out of range; )
+              else LOC := i;
+....
+
+[[chg-f150]]
+=== F150 (12)
+
+D86:
+
+....
+        procedure ACTIVAT .................. 12.3;
+        procedure hold ..................... 12.4;
+        procedure passivate ................ 12.4;
+        procedure wait ..................... 12.4;
+        procedure cancel ................... 12.4;
+process class MAIN_PROGRAM ................. 12.5;
+        procedure accum .................... 12.6;
+....
+
+Edition:
+
+....
+procedure ACTIVAT(REAC, X, CODE, T, Y, PRIO); ... 12.3;
+           procedure hold(T); ......................... 12.4;
+           procedure passivate; ....................... 12.4;
+           procedure wait(S); ......................... 12.4;
+           procedure cancel(X); ....................... 12.4;
+   process class MAIN_PROGRAM ................. 12.5;
+           procedure accum(a,b,c,d); .................. 12.6;
+....
+

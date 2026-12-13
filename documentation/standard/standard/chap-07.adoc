@@ -1,0 +1,484 @@
+[[chap7]]
+= Chapter 7: SEQUENCING
+
+[[s7-1]]
+== 7.1 Block instances and states of execution
+
+The constituent parts of a program execution are dynamic instances of blocks,
+i.e. subblocks, prefixed blocks, connection blocks and class bodies. A block
+instance is said to be "local to" the one which (directly) contains its
+describing text. For instance an object of a given class is local to the block
+instance which contains the class declaration. The instance of the outermost
+block (see chapter 11) is local to no block instance.
+
+At any time, the "program sequence control", PSC, refers to that program point
+within a block instance which is currently being executed. For brevity, 
+it is said that the PSC is "positioned" at the program point and is "contained" by the block instance.
+footnote:[F087. D86: “which is currently being executed; the PSC is "positioned"”.]
+
+The entry into any block invokes the generation of an instance of that block,
+whereupon the PSC enters the block instance at its first executable statement.
+If and when the PSC reaches the final **end** of a non-class block instance (i.e.
+an instance of a prefixed block, a subblock, a procedure body or a connection
+block) the PSC returns to the program point immediately following the statement
+or expression which caused the generation of the block instance. For sequencing
+of class objects see 7.2 and 7.3.
+
+A block instance is at any time in one of four states of execution:
+"attached", "detached", "resumed" or "terminated".
+
+A non-class block instance is always in the attached state. The instance is
+said to be "attached to" the block instance which caused its generation. Thus,
+an instance of a procedure body is attached to the block instance containing
+the corresponding procedure statement or function designator. A non-class,
+non-procedure block instance is attached to the block instance to which it is
+local. The outermost block instance (see chapter 11) is attached to no block
+instance. If and when the PSC leaves a non-class block instance through its
+final end, or through a goto-statement, the block instance ceases to exist.
+
+A class object is initially in the attached state and said to be attached to
+the block instance containing the corresponding object generator. It may enter
+the detached state through the execution of a "detach statement" (see 7.3.1).
+The object may reenter the attached state through the execution of a call
+statement (see 7.3.2), whereby it becomes attached to the block instance
+containing the call statement. A detached object may enter the resumed state
+through the execution of a resume statement (see 7.3.3). If and when the PSC
+leaves the object through its final **end** or through a goto statement, the
+object enters the terminated state. No block instance is attached to a
+terminated class object.
+
+The execution of a program which makes no use of detach, call or resume
+statements is a simple nested structure of attached block instances.
+
+Whenever a block instance ceases to exist, all block instances local or
+attached to it also cease to exist. The dynamic scope of an object is thus
+limited by that of its class declaration. The dynamic scope of an array
+declaration may extend beyond that of the block instance containing the
+declaration, since the call by reference parameter transmission mode is
+applicable to arrays.
+
+[[s7-2]]
+== 7.2 Quasi-parallel systems
+
+A quasi-parallel system is identified by any instance of a subblock or a
+prefixed block, containing a local class declaration. The block instance which
+identifies a system is called the "system head".
+
+The outermost block instance (see chapter 11) identifies a system referred to
+as the "outermost system".
+
+A quasi-parallel system consists of "components". In each system one of the
+components is referred to as the "main component" of the system. The other
+components are called "object components".
+
+A component is a nested structure of block instances one of which, called the
+"component head", identifies the component. The head of the main component of a
+system coincides with the system head. The heads of the object components of a
+system are exactly those detached or resumed objects which are local to the
+system head.
+
+At any time exactly one of the components of a system is said to be
+"operative". A non-operative component has an associated "reactivation point"
+which identifies the program point where execution will continue if and when
+the component is activated.
+
+The head of an object component is in the resumed state if and only if the
+component is operative. Note that the head of the main component of a system is
+always in the attached state.
+
+In addition to system components, a program execution may contain "independent
+object components" which belong to no particular system. The head of any such
+component is a detached object which is local to a class object or an instance
+of a procedure body, i.e. which is not local to a system head. By definition,
+independent components are always non-operative.
+
+The sequencing of components is governed by the detach, call and resume
+statements, defined in 7.3. All three statements operate with respect to an
+explicitly or implicitly specified object. The following two sections serve as
+an informal outline of the effects of these statements.
+
+[[s7-2-1]]
+=== 7.2.1 Semi-symmetric sequencing: detach - call
+
+In this section the concept of a quasi-parallel system is irrelevant. Consequently, only object components are considered, 
+making no distinction between components which belong to a system and those which are independent.
+footnote:[F088. D86: “Thus, only object components are considered, and no distinction is made between components”.]
+
+An object component is created through the execution of a detach statement with
+respect to an attached object, whereby the PSC returns to the block instance to
+which the object is attached. The object enters the detached state and becomes
+the head of a new non-operative component whose reactivation point is
+positioned immediately after the detach statement.
+
+The component may be reactivated through the execution of a call statement with
+respect to its detached head, whereby the PSC is moved to its reactivation
+point. The head reenters the attached state and becomes attached to the block
+instance containing the call statement. The component thereby loses its status as a component.
+footnote:[F089. D86: “Formally, the component thereby loses its status as such.”]
+
+[[s7-2-2]]
+=== 7.2.2 Symmetric component sequencing: detach - resume
+
+In this section, only components which belong to a quasi-parallel system are
+considered.
+
+Initially, i.e. upon the generation of a system head, the main component is the
+operative and only component of the system.
+
+Non-operative object components of the system are created as described in the
+previous section, i.e. by detach statements with respect to attached objects
+local to the system head.
+
+Non-operative object components of the system may be activated by
+call-statements, whereby they lose their component status, as described in the
+previous section.
+
+A non-operative object component of the system may also be reactivated through
+the execution of a resume statement with respect to its detached head, whereby
+the PSC is moved to its reactivation point. The head of the component enters
+the resumed state and the component becomes operative. The previously operative
+component of the system becomes non-operative and its reactivation point is
+positioned immediately after the resume statement. If this component is an
+object component its head enters the detached state.
+
+The main component of the system regains operative status through the execution
+of a detach statement with respect to the resumed head of the currently
+operative object component, whereby the PSC is moved to the reactivation point
+of the main component. The previously operative component becomes
+non-operative, its reactivation point positioned immediately after the detach
+statement. The head of this component enters the detached state.
+
+Observe the symmetric relationship between a resumer and its resumee, in
+contrast to that between a caller and its callee.
+
+[[s7-2-3]]
+=== 7.2.3 Dynamic enclosure and the operating chain
+
+A block instance X is said to be "dynamically enclosed" by a block instance Y
+if and only if there exists a sequence of block instances
+
+....
+ X = Z0, Z1, ...., Zn = Y            (n>=0)
+....
+
+such that for i= 1,2,...,n:
+
+* Zi-1 is attached to Zi, or
+* Zi-1 is a resumed object whose associated system head is
+attached to Zi.
+
+Note that a terminated or detached object is dynamically enclosed by no block
+instance except itself.
+
+The sequence of block instances dynamically enclosing the block instance
+currently containing the PSC is called the "operating chain". A block instance
+on the operating chain is said to be "operating". The outermost block instance
+is always operating.
+
+A component is said to be operating if the component head is operating.
+
+A system is said to be operating if one of its components is operating. At any
+time, at most one of the components of a system can be operating. Note that the
+head of an operating system may be non-operating.
+
+An operating component is always operative. If the operative component of a
+system is non-operating, then the system is also non-operating. In such a
+system, the operative component is that component which was operating at the
+time when the system became non-operating, and the one which will be operating
+if and when the system again becomes operating.
+
+Consider a non-operative component C whose reactivation point is contained by
+the block instance X. Then the following is true:
+
+* X is dynamically enclosed by the head of C.
+* X dynamically encloses no block instance other than itself.
+
+The sequence of block instances dynamically enclosed by the head of C is
+referred to as the "reactivation chain" of C. All component heads on this
+chain, except the head of C, identify operative (non-operating) components. If
+and when C becomes operating, all block instances on its reactivation chain
+also become operating.
+
+See detailed example in 7.4.
+
+[[s7-3]]
+== 7.3 Quasi-parallel sequencing
+
+A quasi-parallel system is created through the entry into a subblock or a
+prefixed block, which contains a local class declaration, whereby the generated
+instance becomes the head of the new system. Initially, the main component is
+the operative and only component of the system.
+
+[[s7-3-1]]
+=== 7.3.1 Detach
+
+Consider a call of the detach attribute of a block instance X.
+
+If X is an instance of a prefixed block the detach statement has no effect.
+Assume that X is a class object. The following cases arise:
+
+. X is an attached object.
++
+If X is not operating the detach statement constitutes an error.
+Assume X is operating. The effect of the detach statement is:
++
+--
+- X becomes detached and thereby (the head of) a new non-operative
+object component, its reactivation point positioned immediately
+after the detach statement. As a consequence, that part of the
+operating chain which is dynamically enclosed by X becomes the
+(non-operating) reactivation chain of X.
+- The PSC returns to the block instance to which X was attached
+and execution continues immediately after the associated object
+generator or call statement (see 7.3.2).
+
+If X is local to a system head, the new component becomes a member
+of the associated system. It is a consequence of the language
+definition that, prior to the execution of the detach statement, X
+was dynamically enclosed by the head of the operative component of
+this system. The operative component remains operative.
+--
+
+. X is a detached object.
++
+The detach statement then constitutes an error.
+
+. X is a resumed object.
++
+X is then (the head of) an operative system component. Let S be the
+associated system. It is a consequence of the language definition
+that X must be operating. The effect of the detach statement is:
++
+- X enters the detached state and becomes non-operative, its
+reactivation point positioned immediately after the detach
+statement. As a consequence, that part of the operating chain
+which is dynamically enclosed by X becomes the (non-operating)
+reactivation chain of X.
+- The PSC is moved to the current reactivation point of the main
+component of S, whereby this main component becomes operative
+and operating. As a consequence, all block instances on the
+reactivation chain of the main component also become operating.
+
+. X is a terminated object.
++
+The detach statement then constitutes an error.
+
+[[s7-3-2]]
+=== 7.3.2 Call
+
+"call" is formally a procedure with one object reference type parameter qualified by
+a fictitious class including all classes. Let Y denote the object referenced by a call statement.
+footnote:[F090,F091. D86: “with one object reference parameter qualified”.]
+
+If Y is terminated, attached or resumed, or Y == none, the call statement
+constitutes an error.
+
+Assume Y is a detached object. The effect of the call statement is:
+
+* Y becomes attached to the block instance containing the call
+statement, whereby Y loses its status as a component head. As a
+consequence the system to which Y belongs (if any) loses the
+associated component.
+* The PSC is moved to the (former) reactivation point of Y. As a
+consequence, all block instances on the reactivation chain of Y
+become operating.
+
+[[s7-3-3]]
+=== 7.3.3 Resume
+
+"resume" is formally a procedure with one object reference type parameter qualified
+by a fictitious class including all classes. Let Y denote the object referenced by a resume statement.
+footnote:[F090,F091. D86: “with one object reference parameter qualified”.]
+
+If Y is not local to a system head, i.e. if Y is local to a class object or an
+instance of a procedure body, the resume statement constitutes an error.
+
+If Y is terminated or attached, or Y==none, the resume statement constitutes an
+error.
+
+If Y is a resumed object, the resume statement has no effect (it is a
+consequence of the language definition that Y must then be operating.)
+
+Assume Y is a detached object being (the head of) a non-operative system
+component. Let S be the associated system and let X denote (the head of) the
+current operative component of S. It is a consequence of the language
+definition that X must be operating, and that X is either the main component of
+S or local to the head of S. The effect of the resume statement is:
+
+* X becomes non-operative, its reactivation point positioned
+immediately after the resume statement. As a consequence, that
+part of the operating chain which is dynamically enclosed by X
+becomes the (non-operating) reactivation chain of X. If X is an
+object component its head enters the detached state.
+* The PSC is moved to the reactivation point of Y, whereby Y
+enters the resumed state and becomes operative and operating. As
+a consequence, all block instances on the reactivation chain of
+Y also become operating.
+
+[[s7-3-4]]
+=== 7.3.4 Object end
+
+The effect of the PSC passing through the final **end** of a class object is the
+same as that of a detach with respect to that object, except that the object
+becomes terminated, not detached. As a consequence it attains no reactivation
+point and loses its status as a component head (if it has such status).
+
+[[s7-3-5]]
+=== 7.3.5 Goto statements
+
+A designational expression defines a program point within a block instance.
+
+Let P denote the program point identified by evaluating the designational
+expression of a goto-statement, and let X be the block instance containing P.
+Consider the execution of the goto-statement:
+
+. Let Y denote the block instance currently containing the PSC.
+. If X equals Y the PSC is moved to P.
+. Otherwise, if Y is the outermost block instance the goto-
+statement constitutes an error.
+. Otherwise, the effect is that of the PSC passing through the
+final **end** of Y (see 7.3.4) after which the process is
+immediately repeated from 1).
+
+See also 4.5.
+
+[[s7-4]]
+== 7.4 Annotated example
+
+....
+ 1  begin comment S1;
+ 2        ref(C1) X1;
+ 3        class C1;
+ 4        begin procedure P1; detach;
+ 5              P1
+ 6        end C1;
+ 7        ref(C2) X2;
+ 8        class C2;
+ 9        begin procedure P2;
+10              begin detach;
+11                      ! - see fig. 7.7;
+12              end P2;
+13              begin comment system S2;
+14                    ref(C3) X3;
+15                    class C3;
+16                    begin detach;
+17                          P2
+18                    end C3;
+19                    X3:- new C3;
+20                    resume(X3)
+21              end S2
+22        end C2;
+23        X1:- new C1;
+24        X2:- new C2;
+25        call(X2)
+26  end S1;
+....
+
+The execution of this program is explained below. In the figures, system heads
+are indicated by squares and other block instances by parentheses. Vertical
+bars connect the component heads of a system, and left arrows indicate
+attachment.
+
+Just before, and just after the execution of the detach statement in line 4,
+the situations are:
+
+....
+
+ Fig. 7.1         ---
+                 | S1| <-- (X1) <-- (P1) <-- PSC
+                  ---
+
+
+ Fig. 7.2         ---
+                 | S1| <-- PSC
+                  ---
+                   |
+                  (X1) <-- (P1) <-- Reactivation point (RP) of X1
+....
+
+Before and after the detach in line 16:
+
+....
+
+ Fig. 7.3         ---                ---
+                 | S1| <-- (X2) <-- | S2| <-- (X3) <-- PSC
+                  ---                ---
+                   |
+                  (X1) <-- (P1) <-- RP of X1
+
+
+ Fig. 7.4         ---                ---
+                 | S1| <-- (X2) <-- | S2| <-- PSC
+                  ---                ---
+                   |                  |
+                   |                 (X3) <-- RP of X3
+                   |
+                  (X1) <-- (P1) <-- RP of X1
+....
+
+Fig. 7.4 also shows the situation before the resume in line 20. After this
+resume:
+
+....
+
+ Fig. 7.5         ---                ---
+                 | S1| <-- (X2) <-- | S2| <-- RP of main component of S2
+                  ---                ---
+                   |                  |
+                   |                 (X3) <-- PSC
+                   |
+                  (X1) <-- (P1) <-- RP of X1
+....
+
+Before and after the detach in line 10:
+
+....
+
+ Fig. 7.6         ---                ---
+                 | S1| <-- (X2) <-- | S2| <-- RP of main component of S2
+                  ---                ---
+                   |                  |
+                   |                 (X3) <-- (P2) <-- PSC
+                   |
+                  (X1) <-- (P1) <-- RP of X1
+
+
+ Fig. 7.7         ---
+                 | S1| <-- PSC
+                  ---
+                   |
+                  (X1) <-- (P1) <-- RP of X1
+                   |
+                   |        ---
+                  (X2) <-- | S2| <-- RP of main component of S2
+                            ---
+                             |
+                            (X3) <-- (P2) <-- RP of X2
+....
+
+Note that X3 is still the operative component of S2 and does not have a
+reactivation point of its own. Fig. 7.7 also shows the situation before the
+call in line 25. After this call, the situation in fig. 7.6 is reestablished.
+If, however, the call in line 25 is replaced by a "resume(X2)" the following
+situation arises:
+
+....
+
+ Fig. 7.8         ---
+                 | S1| <-- RP of main component of S1
+                  ---
+                   |
+                  (X1) <-- (P1) <-- RP of X1
+                   |
+                   |        ---
+                  (X2) <-- | S2| <-- RP of main component of S2
+                            ---
+                             |
+                            (X3) <-- (P2) <-- PSC
+....
+
+If now a "resume(X1)" is executed at line 11, the PSC is moved to the "RP
+of X1" in fig. 7.8, leaving an "RP of X2" at the former PSC. If instead a
+"detach" is executed, fig. 7.8 leads back to fig. 7.7.
+footnote:[F092. D86: “is executed at * in line 11”.]
+

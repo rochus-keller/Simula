@@ -20,13 +20,19 @@
 // more LL(1) disambiguations
 // Added elements from 1975 and 1986 standard Simula 
 // Correction: deunified expressions so that boolean expression precedence holds
+// adapted to S86 critical edition; made extensions explicit
 
 #ifndef SIM70
 #define SIM75
 #define SIM86
+#define SIMEXT
 
-module ::= [ external_head ] module_body_ { ';' [ module_body_ ] } 
-	// NOTE: the standard says ( program | procedure-declaration | class-declaration ), but containers.sim requires {}
+module ::= [ external_head ] module_body_ 
+#ifdef SIMEXT
+	{ ';' module_body_ }
+#else
+	[ ';' ]
+#endif
 
 module_body_ ::= ( \LL:2\ class_declaration | procedure_declaration | program ) 
 
@@ -34,8 +40,12 @@ external_head ::= external_declaration ';' { external_declaration ';' }
 
 #endif
 
+#ifdef SIM86
+program ::= statement
+#else
 program ::= { \LL:2\ label ':' } block 
 	// original: block | compound_statement
+#endif
 
 while_statement ::= WHILE expression DO statement  // original with { label ':' } and Boolean_expression
 
@@ -48,12 +58,14 @@ final_operations- ::= END |  ';' compound_tail
 split_body- ::= initial_operations INNER final_operations
 	// original: initial_operations INNER final_operations 
 
+#ifndef SIM86
 // moved label to caller, integrated prefixed_block
 block ::= [ block_prefix ] main_block
 	// main_block replaces unlabelled_block and unlabelled_compound
 	// original: unlabelled_block | label ':' block | prefixed_block 
 
 block_prefix ::=  class_identifier [ actual_parameter_part ]
+#endif
 
 // moved [] to caller
 actual_parameter_part ::= '(' actual_parameter_list ')'
@@ -80,10 +92,11 @@ main_block ::= BEGIN
 // block_head ::= BEGIN declaration { ';' declaration } 
 	// original: BEGIN declaration | block_head ';' declaration 
 
-compound_tail ::= [ statement { \LA: 1:';' & 2:(!END&!INNER)\ ';' statement } ]
-	[ \LL:2\ ';' INNER { \LA: 1:';' & 2:!END\ ';' statement } ] [ ';' ] END
-	// empirically found in DEMOS that main_blocks with no statements are supported
+compound_tail ::= compound_statement_ { ';' compound_statement_ } END
+	// empty statements are dummy statements; DEMOS has main_blocks with no statements
 	// original: statement { ';' statement }  END
+
+compound_statement_ ::= { \LL:2\ label ':' } [ INNER | Common_Base_statement | while_statement ]
 
 // merged to block
 // compound_statement ::=  { label ':' } unlabelled_compound 
@@ -131,7 +144,11 @@ virtual_spec ::= specifier identifier_list
 #endif
 
 procedure_declaration ::= 
-	[ type ] PROCEDURE procedure_heading ( EXTERNAL | procedure_body ) // EXTERNAL is an extension to simplify environment decl
+#ifdef SIMEXT
+	[ type ] PROCEDURE procedure_heading ( EXTERNAL | procedure_body )
+#else
+	[ type ] PROCEDURE procedure_heading procedure_body
+#endif
 
 procedure_heading ::= procedure_identifier 
 	formal_parameter_part ';' 
@@ -266,7 +283,11 @@ specification_part ::= specifier identifier_list ';'
 procedure_specification ::= IS procedure_declaration
 #endif
 
+#ifdef SIMEXT
 external_item ::=  [ \LL:2\ identifier '=' ] external_identifier 
+#else
+external_item ::= identifier [ '=' string ]
+#endif
 
 external_list ::= external_item { ',' external_item }
 
@@ -280,9 +301,8 @@ external_declaration ::= EXTERNAL (
 #endif
 	|  CLASS external_list )
 
-external_identifier ::= identifier
-#ifdef SIM86
-	| string
+#ifdef SIMEXT
+external_identifier ::= identifier | string
 #endif
 
 switch_declaration ::= SWITCH switch_identifier ':=' switch_list 
@@ -312,7 +332,11 @@ array_segment ::= identifier { ',' identifier }
 #ifdef SIM70
 	'[' bound_pair_list ']'
 #else
+#ifdef SIMEXT
 	( '[' bound_pair_list ']' | '(' bound_pair_list ')' )
+#else
+	'(' bound_pair_list ')'
+#endif
 #endif
 	// original: array_identifier ( [ bound_pair_list ] | ',' array_segment )
 
@@ -379,11 +403,17 @@ tertiary_ ::= equivalence_ { AND_THEN equivalence_ }
 
 // integrates simple_Boolean 
 equivalence_ ::= implication { equiv_sym_ implication }
-equiv_sym_ ::= EQUIV | '≡' | '==' | EQV
+equiv_sym_ ::= EQV
+#ifdef SIMEXT
+	| EQUIV | '≡'
+#endif
 
 implication ::= // deintegrated: simple_expression_ { impl_sym_ simple_expression_ }
                                        boolean_term { impl_sym_ boolean_term }
-impl_sym_ ::= IMPL | '⊃' | '->' | IMP
+impl_sym_ ::= IMP
+#ifdef SIMEXT
+	| IMPL | '⊃' | '->'
+#endif
 
 boolean_term ::= boolean_factor { or_sym_ boolean_factor } 
 
@@ -391,33 +421,68 @@ boolean_factor ::= not_expression { and_sym_ not_expression }
 
 not_expression ::= [ not_sym_ ] relation_ 
 
+#ifdef SIM86
+concatenation_ ::= simple_arithmetic_expression { '&' simple_arithmetic_expression }
+#endif
+
 // no longer integrates boolean_term
 // deintegrated:     simple_expression_ ::= term { ( adding_operator | or_sym_ ) term } 
-simple_arithmetic_expression ::= arithmetic_term { adding_operator arithmetic_term }
+simple_arithmetic_expression ::= [ adding_operator ] arithmetic_term { adding_operator 
+#ifdef SIMEXT
+	[ adding_operator ]
+#endif
+	arithmetic_term }
 
 adding_operator ::= '+' | '-' 
-or_sym_ ::= OR | '∨' | '|' 
+or_sym_ ::= OR 
+#ifdef SIMEXT
+	| '∨' | '|' 
+#endif
 
 // no longer integrates boolean_factor
 // deintegrated: term ::= factor { ( multiplying_operator | and_sym_ ) factor }  
-arithmetic_term   ::=     factor { multiplying_operator factor }
+arithmetic_term   ::=     factor { multiplying_operator 
+#ifdef SIMEXT
+	[ adding_operator ]
+#endif
+	factor }
 
-multiplying_operator ::= '*' | '/' | '%' | '÷' | '×' | '//'
+multiplying_operator ::= '*' | '/' | '//'
+#ifdef SIMEXT
+	| '%' | '÷' | '×'
+#endif
 #ifndef SIM86
 	| DIV | MOD 
 #endif
 
-and_sym_ ::=  AND | '∧' | '&'
-
-factor ::= secondary { power_sym_ secondary }
-
-power_sym_ ::= POWER | '↑' | '^' | '**'
+and_sym_ ::=  AND 
+#ifdef SIMEXT
+	| '∧' 
+#endif
+#ifndef SIM86
+	| '&'
+#endif
 
 // no longer integrates not_expression (originally Boolean_secondary)
-secondary ::= // deintegrated: [ not_sym_ ] [ adding_operator ] primary  
-                                            [ adding_operator ] primary  
+// no longer has secondary; the sign moved to simple_arithmetic_expression
+factor ::= primary { power_sym_ 
+#ifdef SIMEXT
+	[ adding_operator ] // NOTE: extension, e.g. 2 ** -1
+#endif
+	primary }
 
-not_sym_ ::= NOT | '¬' | '!' 
+power_sym_ ::= '**'
+#ifdef SIMEXT
+	| POWER | '↑' | '^' 
+#endif
+
+not_sym_ ::= NOT 
+#ifdef SIMEXT
+	| '¬' 
+#endif
+#ifdef SIM70
+	| '!'
+#endif
 
 // integrates Boolean_primary, simple_character_expression, text_value, simple_text_expression, function_designator,
 //    simple_object_expression, simple_designational_expression, qualified_object (via relation)
@@ -444,19 +509,30 @@ primary_nlr_* ::= // deintegrated: [ ( relation_ | selector_ | qualified_ ) prim
 
 // integrates relation, character_relation, text_value_relation, object_relation
 relation_ ::= // refactored:                 relational_operator simple_expression_
+#ifdef SIM86
+              concatenation_ [ relational_operator concatenation_ ]
+#else
               simple_arithmetic_expression [ relational_operator simple_arithmetic_expression ]
+#endif
               
 qualified_ ::= QUA class_identifier
 
 // integrates array_identifier_1, simple_variable_1 variable_identifier_1 identifier_1 function_designator variable,
 // 	remote_identifier, variable, procedure_identifier_1
-selector_ ::= '.' attribute_identifier | '[' subscript_list ']' | actual_parameter_part
+selector_ ::= '.' attribute_identifier 
+#ifdef SIMEXT
+	| '[' subscript_list ']'
+#endif
+	| actual_parameter_part
 
 // integrates reference_comparator, object_relation
-relational_operator ::= '<' | '<=' | '=' | '>=' | '>' | '<>' |  '≤' | '≥' | '≠' | '!=' | '^=' | 
-	LESS | NOTGREATER | EQUAL | NOTLESS | GREATER | NOTEQUAL |
+relational_operator ::= '<' | '<=' | '=' | '>=' | '>' | '<>' | 
 	LT | LE | EQ | GE | GT | NE |
 	IS | IN | '==' | '=/='
+#ifdef SIMEXT
+	| '≤' | '≥' | '≠' | '!=' | '^=' |
+	LESS | NOTGREATER | EQUAL | NOTLESS | GREATER | NOTEQUAL 
+#endif
 
 logical_value ::= TRUE | FALSE 
 
@@ -466,10 +542,12 @@ class_identifier ::= identifier
 
 identifier_list ::= identifier { ',' identifier }
 
+#ifdef SIMEXT
 subscript_list ::= subscript_expression { ',' subscript_expression }
 
 subscript_expression ::= expression 
 	// original: arithmetic_expression 
+#endif
 	
 attribute_identifier ::= identifier 
 

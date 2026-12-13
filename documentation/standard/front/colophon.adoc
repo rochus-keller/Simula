@@ -1,0 +1,31 @@
+[discrete]
+== Colophon
+
+The 1986 SIMULA Standard +
+Critical Edition +
+Version {revnumber}, {revdate}. +
+Edited by Rochus Keller, me@rochus-keller.ch
+
+This work is licensed under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0
+International (CC BY-NC-SA):
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+
+You are free to copy and redistribute the material in any medium or format, and to remix,
+transform, and build upon it, provided that you give appropriate credit, provide a link to the licence,
+indicate whether changes were made, use the material only for non-commercial purposes,
+and distribute adaptations under the same licence.
+
+
+Commercial use, including commercial publication, distribution, or sale of this work or adapted material,
+requires the prior written permission of the copyright holder.
+
+
+Sources and incremental releases: https://github.com/rochus-keller/simula/standard/. +
+Comments and corrections: https://github.com/rochus-keller/simula/issues.
+
+
+Written in LeanDoc and typeset with Asciidoctor PDF in Noto.
+
+
+

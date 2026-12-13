@@ -1737,8 +1737,12 @@ DeclList Parser3::virtual_spec() {
             Type* sig = procedure_specification(id);
             if( isProcedure && res.size() == 1 )
             {
-                if( id.d_type == Tok_identifier && id.d_id != res.first()->sym )
-                    error(id, "the procedure specification must repeat the virtual procedure identifier");
+                if( id.d_type == Tok_identifier )
+                {
+                    res.first()->sym = id.d_id;
+                    res.first()->name = id.d_val;
+                    res.first()->pos = toRowCol(id);
+                }
                 res.first()->setType(sig);
             }else
             {

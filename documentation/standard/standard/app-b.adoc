@@ -1,0 +1,186 @@
+[[appB]]
+= APPENDIX B: Implementation Aspects
+
+According to section 0.5.1.3 of the Standard, an implementation of the
+language must document all implementation-dependent and implementation-defined issues. This annex summarizes all characteristics of the language which in some manner
+depend upon the particular implementation. It may thus be used
+as a checklist to be filled out for any given implementation.
+footnote:[F164. D86: “According to Part I (section 5.1.3) of the Standard,”.
+F165, F166. D86: “document all implementation-dependent and -defined issues. This appendix summarises all”.
+F167. D86: “depend upon the particular implementation of the language. It may thus be used”.]
+
+This annex should also be useful when preparing programs intended to be independent of any particular SIMULA implementation.
+footnote:[F168. D86: “It can also be a useful guide when preparing programs … (or vice versa).”]
+
+[[appB-B-1]]
+== B.1 LANGUAGE EXTENSIONS
+
+Extensions are allowed only if the following conditions are fulfilled:
+
+a. The implementor provides a translator program, which takes any
+program accepted by that implementation and translates it into a
+valid program. The resulting program may contain a minimum of
+calls to non-SIMULA procedures in cases where this is absolutely
+necessary due to a lack of facilities in the language.
+b. Each implementation has a switch which must be set to make the
+compiler accept programs with extensions.
+
+
+An implementation which allows extensions, shall give warning
+messages for the use of such extensions.
+c. All such extensions should be reported to the SIMULA Standards
+Group, which will send such reports to the SSG members for
+comments. Responses from SSG members will be sent to the
+originator through the SSG.
+
+Additional file access modes and access mode values to those defined in 10.1.1
+may be defined by an implementation.
+
+An implementation may provide additional subclasses of **class** file.
+
+[[appB-B-2]]
+== B.2 ALLOWED IMPLEMENTATION RESTRICTIONS
+
+It is recognised that all language processing systems have some restrictions
+due to e.g. limited capacity of the underlying hardware. Such restrictions are not mentioned here (but cf. 0.5.2).
+footnote:[F169. D86: “hardware. Such restrictions are not mentioned here.”]
+
+An implementation may restrict the value range of the isocode construct, and
+the character set defined in table 1.1, as long as the "basic" characters of the table are included.
+footnote:[Editorial correction (after F016, F020, F159). D86: “the value range of the ISO-code construct”.]
+
+An implementation may restrict the number of different block levels at which a
+system class may be used as a prefix.
+
+An implementation may restrict, in any way, the use of "file" and its
+subclasses for prefixing or block prefixing.
+
+The type **short** **integer** is allowed to be unsupported by an implementation in the
+sense that it must then be mapped unto **integer** (i.e. the key word **short** is
+ignored).
+
+The type **long** **real** is allowed to be unsupported by an implementation in the
+sense that it must then be mapped unto **real** (i.e. the keyword **long** is ignored,
+and the special symbol "&&" is treated as "&").
+footnote:[F170. D86: “(i.e. the key word long is ignored,”.]
+
+An implementation may restrict the use of the standard access modes and their
+possible standard values; in that case the procedure "setaccess" must treat
+such values as unrecognised, and return **false**.
+
+An implementation may restrict the number of block levels at which an
+external class declaration may occur.
+
+An implementation may restrict the possible values of access mode BYTESIZE in
+any way.
+
+[[appB-B-3]]
+== B.3 IMPLEMENTATION DEPENDENT CHARACTERISTICS
+footnote:[F172–F177. D86 does not number the items.]
+
+
+
+. Whether or not the procedure "terminate_program" will close open external
+   files (except those associated with sysin and sysout), is
+   implementation-defined.
+
+. The effect of a parameter to printfile.spacing with value zero, may be
+   device and implementation dependent, if the standard effect of "overprint"
+   cannot be achieved.
+
+. The interpretation of directive lines (apart from the "%-space"-convention) is implementation-dependent.
+   footnote:[F171. D86: “(apart from the "% "-convention) is implementation dependent.”]
+
+. The interpretation of "kind" and of the external identification string in an
+   external procedure declaration is implementation dependent, as is the
+   identification of a separately compiled module if no external identification
+   is given.
+
+. It is implementation-dependent whether trailing blanks of image are actually transferred to the external file on outfile.outimage.
+   footnote:[F172. Not in D86.]
+
+. The size of the part of the file that is actually locked after a call to
+   procedure "lock", is implementation dependent.
+
+[[appB-B-4]]
+== B.4 IMPLEMENTATION DEFINED CHARACTERISTICS
+footnote:[F172–F177. D86 does not number the items.]
+
+
+
+. The internal character set is implementation defined. An implementation is
+   required to document the translation between the internal character set and
+   the standard character set (as defined by ISO 646).
+   **Note**: The collating sequence of character (and text) values is decided by
+   the internal character set. Thus the values of character and text
+   relations are implementation-defined.
+
+. The values of "inlength" and "outlength" (see ch. 10) are implementation-
+   defined.
+
+. The actual external files connected to SYSIN and SYSOUT are implementation-defined.
+   footnote:[F173 (numbering). D86 has in addition: “An implementation may define the actions to be taken
+   when format effectors are included in the program (see 1.9).” The change follows from the item numbers of the correction list.]
+
+. The relative value range of **real** and **long** **real** is implementation-
+   defined.
+
+. The ranges in which conversions of an integer type to a real type, or from
+   **real** to **long** **real**, are exact, are implementation-defined.
+   footnote:[F173. D86: “The ranges in which conversions from an integer type”.]
+
+. The range of a numeric item in a de-editing procedure is implementation
+   defined.
+
+. If the REAL ITEM located by text procedure "getreal" is an integer within an
+   implementation defined range, the conversion is exact.
+
+. The EXPONENT of the numeric item resulting from "putreal" has a fixed,
+   implementation-defined number of characters.
+
+. The maximum length of a text frame is implementation-defined.
+   footnote:[F174 (numbering); text from SS87. Not in D86. The change follows from the item numbers of the correction list.
+   The wording is taken from the Swedish standard (SS87).]
+
+. The function values of "char" and "rank" are implementation-defined.
+
+. The exact definitions of the standard mathematical functions are implementation-defined.
+   footnote:[F174. D86 has in addition: “The values of the environmental enquiries are implementation-defined.”]
+
+. The association between a file object and an external file is implementation defined.
+
+. The effect of several file objects representing the same (external) file
+   is implementation defined.
+
+. The details of procedures "open" and "close" are implementation-defined.
+
+. The interpretation of a function value of "lock" less than -1 is
+   implementation-defined.
+
+. Directfile.outimage reacts in an implementation-defined way if the length of
+   the internal image is incompatible with the format of the external file.
+
+. Locate of directfile may invoke implementation-defined checks and possibly instructions to an external memory device.
+   footnote:[F175. D86: “Directfile.locate may invoke implementation defined checks”.]
+
+. LINES_PER_PAGE of printfile: the value at object generation and after
+   close is implementation defined.
+
+. The "basic random drawing" algorithm is implementation-defined.
+   footnote:[F177. D86: “The "basic drawing" algorithm is implementation defined.”]
+
+. The effect of the conditions demanded for the parameters to "linear" not
+   being fulfilled, is implementation defined.
+
+. The number of decimals in the field for seconds of the function "datetime" is
+   implementation-defined.
+
+. The effect of the parameters to "histo" not fulfilling the condition:
+   length of A = length of B +1, is implementation defined.
+
+. The default BYTESIZE for bytefiles is implementation defined.
+
+. Evaluation of arithmetic expressions may give different results for
+   different implementations.
+
+

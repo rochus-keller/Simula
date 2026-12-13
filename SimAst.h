@@ -284,7 +284,7 @@ namespace Sim
         enum Kind {
             Invalid, Compound, Block, Assign, Call,
             If, While, For, Inspect, Goto,
-            Activate, Detach, Resume, Inner, Dummy, End,
+            Activate, Inner, Dummy, End,
             Label
         };
 #ifdef _DEBUG
@@ -324,7 +324,7 @@ namespace Sim
             // Activate, Reactivate
             ActivateData* activate;     // owned
 
-            // Assign / Call / Detach / Resume / Goto
+            // Assign / Call / Goto
             struct {
                  Expression* lhs;      // Target / Callable, owned
                  Expression* rhs;      // Value / Ref / Args, owned

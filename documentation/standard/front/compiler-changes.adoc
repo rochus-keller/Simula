@@ -1,0 +1,146 @@
+[[compiler-changes]]
+= Changes for implementations of D86
+
+This table lists the changes that a compiler and run-time system which implement D86 need in order to conform to this edition.
+It is derived from <<min86-changes>> and adds nothing to it.
+The entries were grouped by their effect on an implementation for the selection.
+Entries that change only wording, numbering, cross-references, examples or the annexes were omitted.
+Rules that D86 already contains were omitted as well, even where the edition rewords or moves them.
+For example, D86 already requires that a subscript value outside the bounds of an array causes a run-time error (F035a, F035b);
+also it already defines the three steps of a multiple assignment (F046, change 5.12).
+
+The column "Kind" indicates where the change takes effect: in the parser, in the compile-time checks,
+in the run-time behaviour of the language, or in the predefined procedures.
+Questions left open by the accepted text are indicated as such.
+
+[%header,cols="2,14,4,4"]
+|===
+|Section |Change for an implementation |Kind |Source
+
+|1.5
+|Open question.
+Chapter 1 still allows an unsigned integer to end with an underscore, both in the decimal form (digit { digit \| _ })
+and in the radix form (radix R radix-digit { radix-digit \| _ }).
+F158 changes only the radix form in Annex A, to radix-digit { radix-digit \| _ radix-digit },
+and the annexes are not an integral part of the standard (0.7).
+The correction list has no entry for chapter 1.
+SS87 has "_ digit" and "_ radix-digit" in both chapter 1 and Annex A.
+|parser
+|F158
+
+|3.1.5
+|A remote identifier X.A, where A has the type **ref**(D), is illegal if the class D is declared at a prefix level equal or outer to that of C, the qualification of X.
+D86 requires instead that "the object referenced by X has no **class** attribute declared at any prefix level equal or outer to that of C".
+The new condition is weaker, so the change only makes programs legal which D86 rejects.
+|compile-time check
+|F036; change 5.10
+
+|5.2
+|An array bound may contain an identifier which is declared by a constant element of the same block head.
+D86 forbids every identifier declared in the same block head.
+|compile-time check
+|F064; change 5.8
+
+|5.8
+|Every identifier in the expression of a constant element must refer to another constant declaration which occurs textually before the constant element.
+D86 restricts only the identifiers declared in the same block head.
+For example, "**integer** n = m", where m is a variable of an outer block, is legal in D86 and illegal in this edition.
+Cyclic definitions are no longer possible.
+|compile-time check
+|F082; change 5.8
+
+|5.8
+|The constant elements of a block head are evaluated from left to right.
+D86 evaluates the expression "in the same manner as the evaluation of the bounds of an array", that is, at block entry; the edition deletes this paragraph.
+The motivation of change 5.8 says that the evaluation can be performed at compile time.
+Open question: whether the expression may call a standard procedure, as in "**real** pi = 4 * arctan(1)".
+The identifier arctan does not refer to a constant declaration.
+|compile-time evaluation
+|F081, F083; change 5.8
+
+|5.5.3
+|If a virtual procedure is specified with its type and parameters, the procedure identifier of the virtual-spec has no significance.
+The procedure specification determines the identifier used elsewhere.
+In "**virtual**: **procedure** p **is integer procedure** q(x); **integer** x;", the virtual procedure is therefore q.
+|compile-time check
+|F073
+
+|5.5.4
+|Conflicting or illegal **hidden** and **protected** specifications are a compile-time error.
+D86 says only that they "constitute a error".
+|compile-time check
+|F076
+
+|6
+|A source module may end with a semicolon.
+|parser
+|F084, F163; change 5.7
+
+|8.4
+|"sub(i,n)" causes a run-time error if i = 0.
+D86 tests "i < 0" and so accepts sub(0,n).
+|run-time
+|D5.13s; change 5.13
+
+|9.1
+|For the parameter values "maxreal" and "maxlongreal", "addepsilon" returns its parameter.
+For "minreal" and "minlongreal", "subepsilon" returns its parameter.
+D86 requires E-eps \<= subepsilon(E) < E < addepsilon(E) \<= E+eps for all parameter values, which cannot hold at these values.
+|predefined procedure
+|F097
+
+|9.2
+|"isochar" and "isorank" convert according to an 8-bit character set compatible with the ISO 646 7-bit character set.
+D86 refers to the ISO 2022 standard character code.
+The parameter range of "isochar", 0..255, is the same in both texts.
+|predefined procedure
+|F098, F099
+
+|9.9.2
+|"negexp" is a **real procedure**.
+In D86 it is a **long real procedure**.
+|predefined procedure
+|F103
+
+|10.1.2 to 10.11.1
+|"close" returns **true** and sets OPEN to **false** only if the file is open and the external file can be closed.
+Otherwise it returns **false** and has no effect.
+This holds in every file class, since each "close" now begins with the test of 10.1.2.
+In D86, "close" returns **true** whenever the file was open before the call.
+|run-time
+|F109, F110, F112, F115, F122, F134, F141, D5.9a, F144; change 5.9
+
+|10.5.8
+|The parameter r of "outfix" and "outreal" is specified <real-type> instead of **long real**,
+as the parameter of "putfix" and "putreal" in 8.7 already is in D86.
+|predefined procedure
+|F119, F120, F121
+
+|10.6.3 to 10.6.5
+|"inimage", "outimage" and "deleteimage" of a directfile call locate(LOC) before the transfer and then increment LOC by "LOC:= LOC+1".
+D86 calls locate(LOC+1) after the transfer, which causes a run-time error after the image at MAXLOC has been transferred.
+In the edition, a transfer at MAXLOC completes and leaves LOC = MAXLOC+1.
+A subsequent "outimage" then reports a file overflow, and a subsequent "inimage" fails in its call of locate(LOC).
+When ENDFILE becomes **true**, "inimage" no longer changes LOC.
+|run-time
+|F123 to F132; change 5.11
+
+|10.9.2
+|The result of "inbyte" is always in the range 0 \<= inbyte < 2{ast}{ast}BYTESIZE.
+D86 does not state the range.
+|predefined procedure
+|F142
+|===
+
+Several entries look relevant to an implementation but only bring a passage in line with a rule that D86 already states elsewhere:
+
+* F093: chapter 8 now writes "text-primary . procedure-identifier", as the syntax of remote identifiers in 3.1.5 already does in D86.
+* F105: the explanation of "linear" now says "real type arrays", as the procedure heading already does in D86.
+* F133: the class outline of "printfile" now gives "linesperpage" as an **integer procedure**, as 10.7.2 already does in D86.
+* F162: Annex A now has "identifier = text-expression", as the syntax of 5.8 already has in D86.
+* F104: the condition that explains "Poisson" now contains the division by a; the defining condition is the same in both texts.
+
+E01 corrects the explanation of **or else** in 3.5 from "false" to "true".
+This edition treats it as an editorial correction, not as a decision of the SSG.
+
+

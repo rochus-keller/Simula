@@ -367,8 +367,6 @@ Statement::~Statement() {
         break;
     case Assign:
     case Call:
-    case Detach:
-    case Resume:
     case Goto:
     case Inner:
         if( lhs )
@@ -647,8 +645,6 @@ private:
             case Statement::Inspect: return "Inspect";
             case Statement::Goto: return "Goto";
             case Statement::Activate: return "Activate";
-            case Statement::Detach: return "Detach";
-            case Statement::Resume: return "Resume";
             case Statement::Inner: return "Inner";
             case Statement::Dummy: return "Dummy";
             case Statement::End: return "End";
@@ -1092,8 +1088,6 @@ private:
 
             case Statement::Assign:
             case Statement::Call:
-            case Statement::Detach:
-            case Statement::Resume:
             case Statement::Goto:
                 if( s->lhs ) {
                     ++indent;
@@ -1221,3 +1215,5 @@ void Symbol::deleteAll(Symbol *first)
     delete first;
 
 }
+
+

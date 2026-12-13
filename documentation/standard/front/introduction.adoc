@@ -1,0 +1,106 @@
+[[intro]]
+= Introduction to this edition
+
+[[intro-purpose]]
+== Purpose
+
+This document is the reconstructed version of the SIMULA 1986 standard
+that the SIMULA Standards Group (SSG) accepted at its annual meeting in Stockholm on 25 August 1986.
+
+The minutes of that meeting record that "the document resulting from this meeting was accepted as the SIMULA Standard".
+footnote:[SIMULA Standards Group and SIMULA Development Group, August 1986, Stockholm; ISBN 82-991304-9-2; one volume of 110 pages.]
+No copy of that document seems to have survived though, at least not on the internet.
+The only known printed copy is the Swedish Standard SS 63 61 14 of 1987, 
+footnote:[_Data processing -- Programming languages -- SIMULA_, Swedish Standard SS 63 61 14, Standardiseringskommissionen i Sverige, Stockholm, effective 20 May 1987. 
+Accessible at e.g. https://web.archive.org/web/20161027145400/http://simula67.at.ifi.uio.no/Standard-86/SS636114.pdf.]
+which is no longer available for purchase, but circulates on the internet as a scan of limited quality.
+
+The text that circulates electronically as the alleged 1986 Standard (see below) is in fact a draft of unclear origin and nature.
+It lacks the changes that the meeting decided and most entries of the list of corrections that the meeting accepted.
+Though it is still very similar to the 1987 Swedish Standard.
+One plausible explanation is that this is the 1985 draft mentioned in the 1986 meeting minutes,
+into which only a small portion of the changes agreed upon at the meeting were incorporated.
+
+This edition takes that draft as its base text and applies all changes adopted by the SSG in 1986.
+It applies no other changes to the wording, and it is very close, but not identical to the Swedish Standard.
+footnote:[See also <<diff-ss87>>.]
+We call it the "Critical Edition" of the 1986 SIMULA Standard.
+
+[[intro-references]]
+== References
+
+The base text is the draft originally published on the site prosjekt.ring.hibu.no/simula/Standard.
+According to the server, its HTML files were last modified on 5 February 2001, the index page and chapter 5 on 2 January 2002.
+The Internet Archive captured the pages from August 2006 on; this edition uses those captures.
+footnote:[See https://web.archive.org/web/20060806223111/https://prosjekt.ring.hibu.no/simula/Standard/]
+The pages identify the document as "SIMULA Standard / As defined by the SIMULA Standards Group, 25th August 1986".
+That date supposedly describes the meeting, not the text of the pages.
+
+Three further versions of the draft were compared with the base text.
+
+* The HTML version published by the University of Oslo is a copy of the hibu.no pages.
+  footnote:[https://www.mn.uio.no/english/services/it/simula/versions/simula-1986/, accessed Dec 9, 2026.]
+  It is the same text, except that it lost the word "new" in chapter 2 through a damaged tag.
+* A PDF file generated from the same HTML, formerly at simula67.at.ifi.uio.no/Standard-86/, has the same text without appendix D.
+* Øystein Myhre Andersen's version, which calls itself an unofficial reassembly, has the same text with numbered sections, a title page and a table of contents.
+  footnote:[https://portablesimula.github.io/github.io/doc/SimulaStandard.pdf, accessed Dec 9, 2026.]
+
+The applied changes come from the minutes of the 1986 Annual Meeting of the SSG.
+footnote:[SIMULA Standards Group and SIMULA Development Group, August 1986, Stockholm; ISBN 82-991304-9-2; one volume of 110 pages.
+The list of changes can also be found in <<min86-changes>> in this document.]
+Three parts of those minutes record decisions of the SSG on the text:
+
+* item B.2 and Appendix D: the accepted proposals 1986 A, B, C, D, F, G and H, numbered as Standard changes 5.7 to 5.13;
+* item B.4 and Appendix F: the list of corrections headed "Changes accepted by the SSG relative to the _Preliminary Standard_ ", called the correction list below;
+* item A.6 and Appendix C: the revised Statutes of the SSG, which form appendix D of the Standard.
+
+Item B.3 of the minutes, "New SDG recommendations", says "None".
+The discussions of the SIMULA Development Group (SDG) printed in the same booklet are therefore not decisions on the Standard, and this edition does not use them.
+
+The Swedish Standard of 1987 serves as a control reference for how the SSG's decisions were carried out.
+footnote:[See <<diff-ss87>> where the Swedish Standard differs from this Critial Edition.]
+
+[[intro-principles]]
+== Editorial principles
+
+. The base text was kept wherever no decision of the SSG authorizes a change.
+. Each change was located by the wording that it replaces.
+  The correction list in the 1986 minutes quotes fragments of lines, with the page and line numbers of the Preliminary Standard of July 1985, which is not available.
+. Where the fragment of the correction list ends in the middle of a sentence, the extent of the change is taken from the Swedish Standard, marked by a footnote.
+. Changes that concern only the printed layout, such as boxes around figures, indentation or page breaks, have no counterpart in this edition.
+. Defects of the base HTML version are fixed as editorial corrections.
+  They include text that browsers hide because the source writes the character `<` without escaping it, and the damaged tag in chapter 2.
+. Obvious misprints of the draft that no decision covers are fixed as editorial corrections, marked by a footnote.
+  The same applies to one error of substance: in 3.5 the draft gives the wrong truth value for the operator **or else**.
+. Where the draft lacks a passage that the correction list quotes from the Preliminary Standard and that the Swedish standard also contains,
+  the passage is taken from the Swedish standard, marked by a footnote.
+. Changes of the Swedish standard that differ from this edition and that no decision of the SSG explains are not adopted. They are listed in <<diff-ss87>>.
+. Section numbers follow Myhre Andersen's copy and the Swedish standard; the hibu.no pages do not number their sections.
+. Key words are printed in bold in running text, as in the base text; in syntax listings they are printed in plain type.
+
+A footnote at the end of a paragraph marks each change in that paragraph.
+Where the change falls inside a syntax listing or a procedure body, 
+the footnote stands on the sentence that introduces the listing, 
+or on a line of its own after the section heading.
+The table of changes in <<min86-changes>> has all the details.
+
+In the footnotes, D86 denotes the 1986 draft as published on the hibu.no site.
+Each footnote names the decision and reproduces the text of the draft in the form D86: “text”.
+
+[[intro-limits]]
+== Limits
+
+The new preface that the 1986 meeting has accepted "except for some minor changes" is not available and not reconstructed in this edition.
+
+The minutes of the 1985 meeting are not available.
+The 1986 correction list states that it includes the minor corrections of the 1985 meeting.
+This edition therefore applies the 1985 corrections only as far as the 1986 correction list contains them.
+
+The available scan of the Swedish standard is skewed and curved, and it cuts off some text at the right edge of many pages.
+A better copy could change a few readings in the list of differences from the Swedish standard.
+None of these readings affects the text of this edition, which rests on the draft and the minutes.
+
+The undated list _Simula Standard - Errata_, published on the same site as Myhre Andersen's copy, is not a decision of the SSG and is not applied here.
+footnote:[https://portablesimula.github.io/github.io/doc/Simula%20Standard%20-%20Errata.pdf, accessed Dec. 9, 2026.]
+
+

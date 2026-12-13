@@ -28,6 +28,48 @@ static inline bool isClassDecl(Declaration* d)
             d->kind == Declaration::ExternalClass;
 }
 
+static Declaration* normalizedDeclScope(Declaration* d)
+{
+    Declaration* scope = d ? d->outer : 0;
+    if( scope && scope->kind == Declaration::Block )
+    {
+        for( Declaration* owner = scope->outer; owner; owner = owner->outer )
+            if( isClassDecl(owner) && owner->body && owner->body->getScope() == scope )
+                return owner;
+    }
+    return scope;
+}
+
+static bool isConstantDecl(Declaration* d, AstModel* mdl)
+{
+    if( d == 0 || d->kind != Declaration::Variable )
+        return false;
+    if( d->init )
+        return true;
+    Declaration* env = mdl ? mdl->getEnv() : 0;
+    return env && ( d->outer == env || normalizedDeclScope(d) == env );
+}
+
+static bool isTextConstantDesignator(Expression* e, AstModel* mdl)
+{
+    Declaration* d = e && e->kind == Expression::DeclRef ? e->d : 0;
+    return isConstantDecl(d, mdl) && d->getType() && d->getType()->kind == Type::Text;
+}
+
+static bool isTextMutator(Declaration* d)
+{
+    if( d == 0 )
+        return false;
+    const Atom sym = d->sym;
+    return sym == Lexer::toId("setpos") || sym == Lexer::toId("getchar") ||
+            sym == Lexer::toId("putchar") || sym == Lexer::toId("getint") ||
+            sym == Lexer::toId("getreal") || sym == Lexer::toId("getfrac") ||
+            sym == Lexer::toId("putint") || sym == Lexer::toId("putfix") ||
+            sym == Lexer::toId("putreal") || sym == Lexer::toId("putfrac");
+}
+
+static Declaration* designated(Expression* e);
+
 Validator2::Validator2(AstModel* mdl, Importer * i, bool haveXref)
     : module(0), mdl(mdl), first(0), last(0), imp(i), paramOf(0), qualCheck(false)
 {
@@ -270,6 +312,25 @@ void Validator2::ClassDecl(Declaration* d)
             super->kind != Declaration::ExternalClass ) {
             error(d->pos, QString("prefix '%1' is not a class").arg(super->name.constData()));
         } else {
+            if( super->kind == Declaration::Class && super->getModule() )
+            {
+                Declaration* S = normalizedDeclScope(super);
+                if( !S || S->kind != Declaration::Module )
+                {
+                    Declaration* X = normalizedDeclScope(d);
+                    bool allowed = X == S;
+                    if( !allowed && X && isClassDecl(X) )
+                        allowed = isSubclassOf(X, S);
+                    if( !allowed && X && X->kind == Declaration::Block &&
+                            X->nameRef && X->nameRef->kind == Expression::DeclRef &&
+                            X->nameRef->d &&
+                            isClassDecl(X->nameRef->d) )
+                        allowed = isSubclassOf(X->nameRef->d, S);
+                    if( !allowed )
+                        error(d->pos, "a class can be used as prefix only at the block level "
+                              "at which it is declared (5.5.1)");
+                }
+            }
             // Track subclass relationship
             if( first )
                 subs[super].append(d);
@@ -480,7 +541,36 @@ void Validator2::VarDecl(Declaration* d)
     DeclType(d);
 
     if( d->init )
+    {
         Expr(d->init);
+        if( isConstantDecl(d, mdl) )
+            checkConstantExpr(d, d->init);
+    }
+}
+
+void Validator2::checkConstantExpr(Declaration* d, Expression* e)
+{
+    if( e == 0 )
+        return;
+
+    if( e->kind == Expression::DeclRef )
+    {
+        Declaration* ref = e->d;
+        const bool sameModule = ref && ref->getModule() == d->getModule();
+        const bool before = !sameModule || ref->pos.d_row < d->pos.d_row ||
+                ( ref->pos.d_row == d->pos.d_row && ref->pos.d_col < d->pos.d_col );
+        if( !isConstantDecl(ref, mdl) || !before )
+            error(e->pos, "a constant expression may only refer to constants declared textually before (5.8)");
+    }
+
+    if( ( e->kind == Expression::New || e->kind == Expression::This ) &&
+            e->getType() && e->getType()->kind == Type::Ref )
+        checkConstantExpr(d, e->getType()->getExpr());
+
+    checkConstantExpr(d, e->lhs);
+    checkConstantExpr(d, e->rhs);
+    checkConstantExpr(d, e->condition);
+    checkConstantExpr(d, e->next);
 }
 
 void Validator2::ArrayDecl(Declaration* d)
@@ -767,12 +857,6 @@ Statement* Validator2::Stat(Statement* s)
     case Statement::Activate:
         ActivateStat(s);
         break;
-    case Statement::Detach:
-        DetachStat(s);
-        break;
-    case Statement::Resume:
-        ResumeStat(s);
-        break;
     case Statement::Inner:
         // Inner statement - no validation needed
         break;
@@ -881,6 +965,8 @@ void Validator2::ForStat(Statement* s)
     // control variable
     if( s->var ) {
         Expr(s->var);
+        if( isConstantDecl(designated(s->var), mdl) )
+            error(s->var->pos, "a constant cannot be altered (5.8)");
     }
 
     Expression* elem = s->list;
@@ -1023,20 +1109,6 @@ void Validator2::ActivateStat(Statement* s)
         Expr(act->priorObj);
 }
 
-void Validator2::DetachStat(Statement* s)
-{
-    // detach may have an expression
-    if( s->lhs )
-        Expr(s->lhs);
-}
-
-void Validator2::ResumeStat(Statement* s)
-{
-    // resume takes an object expression
-    if( s->lhs )
-        Expr(s->lhs);
-}
-
 bool Validator2::Expr(Expression* e)
 {
     if( !e )
@@ -1120,6 +1192,8 @@ bool Validator2::Expr(Expression* e)
             Expr(e->lhs);
         if( e->rhs )
             Expr(e->rhs);
+        if( isConstantDecl(designated(e->lhs), mdl) )
+            error(e->lhs->pos, "a constant cannot be altered (5.8)");
         ok = true;
         break;
     case Expression::StepUntil:
@@ -1283,6 +1357,14 @@ bool Validator2::DotExpr(Expression* e)
                 e->rhs->d = member;
                 if( member->getType() )
                     e->setType(deref(member->getType()));
+                Type* mt = deref(member->getType());
+                if( lt->kind == Type::Ref && mt && mt->kind == Type::Ref )
+                {
+                    Declaration* target = mt->getRefType();
+                    if( target && isSubclassOf(cls, normalizedDeclScope(target)) )
+                        error(e->rhs->pos, "illegal remote access: the qualification of the attribute "
+                              "is a class declared in the class of the object or its prefix (3.1.5)");
+                }
                 return true;
             }
             // detach is an attribute of every object and thus not declared as an attribute of the class
@@ -1349,6 +1431,11 @@ bool Validator2::CallExpr(Expression* e)
         return false;
 
     Expr(e->lhs);
+
+    if( e->lhs->kind == Expression::Dot && e->lhs->lhs && e->lhs->rhs &&
+            e->lhs->rhs->kind == Expression::DeclRef &&
+            isTextMutator(e->lhs->rhs->d) && isTextConstantDesignator(e->lhs->lhs, mdl) )
+        error(e->lhs->lhs->pos, "a constant cannot be altered (5.8)");
 
     Type* lt = e->lhs->getType();
     const bool subscripted = lt && ( lt->kind == Type::Array || lt->kind == Type::Switch );
@@ -1489,6 +1576,8 @@ bool Validator2::Literal(Expression* e)
     switch( e->kind ) {
     case Expression::UnsignedConst:
         e->setType(mdl->getType(Type::Integer));
+        if( e->u > 9007199254740992ULL )
+            error(e->pos, "integer literal out of range");
         break;
     case Expression::RealConst:
         e->setType(mdl->getType(e->lng ? Type::LongReal : Type::Real));
@@ -1654,10 +1743,17 @@ static bool assignsTo(Statement* s, Declaration* formal)
 void Validator2::checkNameActual(Declaration* formal, Expression* arg)
 {
     // the left part of an assignment is evaluated before the right part 
-    if( formal->mode != Declaration::ModeName || !hasCall(arg) )
+    if( formal->mode != Declaration::ModeName )
         return;
     Declaration* proc = formal->outer;
     if( proc == 0 || !assignsTo(proc->body, formal) )
+        return;
+    if( isConstantDecl(designated(arg), mdl) )
+    {
+        error(arg->pos, "a constant cannot be altered (5.8)");
+        return;
+    }
+    if( !hasCall(arg) )
         return;
     qWarning() << qPrintable(QString(
 	"%1:%2:%3: warning: the actual parameter for the NAME formal "
